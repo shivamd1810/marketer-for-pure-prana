@@ -159,7 +159,7 @@ export const plans: Record<string, RitualPlan> = {
     slug: "skin-hair-nails",
     outcome: "radiant skin, stronger hair and healthier nails",
     dosing:
-      "Take 2 capsules daily with a meal. Vitamin C in the formula supports your body's natural collagen production — consistency is what beauty-from-within runs on.",
+      "Take 1 vegetable capsule daily with a meal. The vegan collagen builder and Vitamin C support your body's own natural collagen production — consistency is what beauty-from-within runs on.",
     roadmap: [
       { period: "Days 1–3", guidance: "Put the bottle next to your skincare. Inside-out and outside-in, same ritual, same minute." },
       { period: "Week 1", guidance: "Skin renews on a multi-week cycle and hair grows ~1cm a month — you're investing in the next cycle, not tonight's mirror." },
@@ -175,7 +175,7 @@ export const plans: Record<string, RitualPlan> = {
       "Expecting visible change in week 1 — skin and hair work in monthly cycles",
       "Skipping days — collagen support is a daily compounding habit",
       "Taking it without water or food",
-      "Doubling up after missed days — just resume your normal 2",
+      "Doubling up after missed days — just resume your normal 1 a day",
       "Quitting at day 30 right when the cycle is turning over — reorder ahead",
     ],
     crossSellSlug: "hormone-balance",
