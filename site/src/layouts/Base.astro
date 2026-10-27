@@ -402,9 +402,24 @@ const GA4_ID = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID || "G-XXXXXXXXXX";
         }
       }
 
+      /* Phones: keep the nav (it used to disappear entirely below 480px),
+         wrapped onto a second row under the logo. */
       @media (max-width: 480px) {
+        .nav-container {
+          flex-wrap: wrap;
+          gap: 0.5rem;
+          padding: 0.75rem 1rem;
+        }
+
         .nav-links {
-          display: none;
+          width: 100%;
+          flex-wrap: wrap;
+          gap: 0.4rem 1rem;
+          font-size: 0.85rem;
+        }
+
+        .nav-links .nav-cta {
+          padding: 0.2rem 0.7rem;
         }
       }
     </style>
