@@ -33,7 +33,7 @@ const featuredProducts = products.slice(0, 3);
           </div>
           <div class="step">
             <span class="step-number">3</span>
-            <p>Browse our best-selling Ayurvedic supplements below</p>
+            <p>Browse our Ayurvedic supplements below</p>
           </div>
         </div>
       </div>
@@ -42,9 +42,9 @@ const featuredProducts = products.slice(0, 3);
 
   <section class="featured-products">
     <div class="section-container">
-      <h2>Our Best Sellers</h2>
+      <h2>Explore Our Blends</h2>
       <p class="featured-subtitle">
-        Start your Ayurvedic journey with our most popular supplements.
+        Each product page lists the full formula from the label.
       </p>
       <div class="products-row">
         {
@@ -53,12 +53,6 @@ const featuredProducts = products.slice(0, 3);
               <span class="featured-icon">{product.icon}</span>
               <h3>{product.name}</h3>
               <p>{product.tagline}</p>
-              <div class="featured-meta">
-                <span class="featured-rating">
-                  {"★".repeat(Math.floor(product.rating))} {product.rating}
-                </span>
-                <span class="featured-price">{product.price}</span>
-              </div>
               <span class="featured-link">
                 Learn More &rarr;
               </span>

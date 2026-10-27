@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { products } from "../../data/products";
+import { products, amazonDpUrl } from "../../data/products";
 import type { Product } from "../../data/products";
 
 export function getStaticPaths() {
@@ -15,16 +15,17 @@ interface Props {
 }
 
 const { product } = Astro.props;
-const stars = "★".repeat(Math.floor(product.rating)) + (product.rating % 1 >= 0.5 ? "½" : "");
 const otherProducts = products.filter((p) => p.slug !== product.slug).slice(0, 3);
+const amazonHref = amazonDpUrl(product.amazonAsin);
+const supplyDays = product.servingsPerContainer;
 ---
 
 <Base
-  title={`${product.name} - Pure Prana Ayurvedic | ${product.tagline}`}
-  description={`${product.description.slice(0, 155)}...`}
+  title={`${product.seoTitle} | Pure Prana`}
+  description={product.seoDescription}
 >
   <!-- Breadcrumb -->
-  <nav class="breadcrumb">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
     <div class="breadcrumb-inner">
       <a href="/">Home</a>
       <span>/</span>
@@ -40,56 +41,46 @@ const otherProducts = products.filter((p) => p.slug !== product.slug).slice(0, 3
       <div class="product-visual">
         <div class="product-icon-large">{product.icon}</div>
         <div class="product-badges">
-          <span class="badge">GMP-Certified</span>
-          <span class="badge">Third-Party Tested</span>
-          <span class="badge">Made in USA</span>
+          <span class="badge">Made in India</span>
+          <span class="badge">Vegetable Capsule</span>
+          <span class="badge">Amounts Listed</span>
         </div>
       </div>
       <div class="product-info">
         <span class="product-category">{product.category}</span>
-        <h1>{product.name}</h1>
+        <h1>{product.h1}</h1>
         <p class="product-tagline">{product.tagline}</p>
-
-        <div class="product-rating">
-          <span class="stars">{stars}</span>
-          <span class="rating-num">{product.rating}</span>
-          <span class="review-count">({product.reviews} reviews on Amazon)</span>
-        </div>
 
         <p class="product-description">{product.description}</p>
 
         <div class="product-details">
           <div class="detail">
+            <span class="detail-label">Serving size</span>
+            <span class="detail-value">{product.servingSize}</span>
+          </div>
+          <div class="detail">
+            <span class="detail-label">Servings</span>
+            <span class="detail-value">{product.servingsPerContainer} per bottle</span>
+          </div>
+          <div class="detail">
             <span class="detail-label">Capsules</span>
-            <span class="detail-value">{product.capsules} per bottle</span>
+            <span class="detail-value">{product.capsules} vegetable capsules</span>
           </div>
-          <div class="detail">
-            <span class="detail-label">Supply</span>
-            <span class="detail-value">60-day supply</span>
-          </div>
-          <div class="detail">
-            <span class="detail-label">Type</span>
-            <span class="detail-value">Vegan Capsules</span>
-          </div>
-        </div>
-
-        <div class="product-price-row">
-          <span class="product-price">{product.price}</span>
-          <span class="price-note">Free shipping with Amazon Prime</span>
         </div>
 
         <a
-          href={product.amazonUrl}
+          href={amazonHref}
           target="_blank"
-          rel="noopener noreferrer"
+          rel="noopener"
           class="btn-buy"
         >
-          Buy on Amazon
+          See price &amp; reviews on Amazon
         </a>
 
-        <div class="guarantee">
-          60-day money-back guarantee. No questions asked.
-        </div>
+        <p class="seller-note">
+          Sold by Himalayan Farms LLC (DBA Pure Prana) and shipped by Amazon.
+          Price, delivery and return terms are shown on Amazon.
+        </p>
       </div>
     </div>
   </section>
@@ -97,7 +88,7 @@ const otherProducts = products.filter((p) => p.slug !== product.slug).slice(0, 3
   <!-- Benefits Section -->
   <section class="benefits-section">
     <div class="section-container">
-      <h2>Key Benefits</h2>
+      <h2>Why People Choose {product.name}</h2>
       <div class="benefits-grid">
         {
           product.benefits.map((benefit, i) => (
@@ -108,47 +99,72 @@ const otherProducts = products.filter((p) => p.slug !== product.slug).slice(0, 3
           ))
         }
       </div>
-    </div>
-  </section>
-
-  <!-- Ingredients Section -->
-  <section class="ingredients-section">
-    <div class="section-container">
-      <h2>Key Ingredients</h2>
-      <p class="ingredients-subtitle">
-        Every ingredient is carefully selected for its proven Ayurvedic benefits
-        and backed by modern research.
+      <p class="claim-disclaimer">
+        *These statements have not been evaluated by the Food and Drug
+        Administration. This product is not intended to diagnose, treat, cure,
+        or prevent any disease.
       </p>
-      <div class="ingredients-grid">
-        {
-          product.ingredients.map((ingredient) => (
-            <div class="ingredient-tag">{ingredient}</div>
-          ))
-        }
-      </div>
     </div>
   </section>
 
-  <!-- Quality Section -->
+  <!-- Supplement facts (copied from the label) -->
+  <section class="ingredients-section" id="ingredients">
+    <div class="section-container">
+      <h2>What's in {product.capsulesPerServing === 1 ? "Each Capsule" : `Each ${product.capsulesPerServing}-Capsule Serving`}</h2>
+      <p class="ingredients-subtitle">
+        Ingredients and amounts exactly as printed on the Supplement Facts
+        panel. Serving size: {product.servingSize}. Servings per bottle:
+        {" "}{product.servingsPerContainer}.
+      </p>
+      <table class="facts-table">
+        <thead>
+          <tr>
+            <th scope="col">Ingredient</th>
+            <th scope="col">Amount per serving</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            product.ingredients.map((ingredient) => (
+              <tr>
+                <td>{ingredient.name}</td>
+                <td>{ingredient.amount}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <dl class="facts-notes">
+        <dt>Other ingredients</dt>
+        <dd>{product.otherIngredients}</dd>
+        <dt>Directions</dt>
+        <dd>{product.directions}</dd>
+        <dt>Before you start</dt>
+        <dd>{product.warnings}</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Facts Section -->
   <section class="quality-section">
     <div class="section-container">
-      <h2>Our Quality Promise</h2>
+      <h2>The Facts</h2>
       <div class="quality-grid">
         <div class="quality-card">
-          <h3>GMP-Certified</h3>
-          <p>Manufactured in a GMP-certified, FDA-registered facility in California.</p>
+          <h3>Made in India</h3>
+          <p>Made in India, the home of Ayurveda, and imported finished and sealed.</p>
         </div>
         <div class="quality-card">
-          <h3>Third-Party Tested</h3>
-          <p>Every batch is independently tested for purity, potency, and safety.</p>
+          <h3>Vegetable Capsule</h3>
+          <p>Vegan capsules. Every other ingredient is listed above, straight from the label.</p>
         </div>
         <div class="quality-card">
-          <h3>Plant-Based</h3>
-          <p>100% vegan capsules. No artificial fillers, binders, or additives.</p>
+          <h3>{product.servingsPerContainer} Servings</h3>
+          <p>{product.capsules} capsules per bottle, {product.servingSize} per serving: about a {supplyDays}-day supply at one serving a day.</p>
         </div>
         <div class="quality-card">
-          <h3>60-Day Guarantee</h3>
-          <p>Not satisfied? Get a full refund within 60 days. No questions asked.</p>
+          <h3>Sold on Amazon</h3>
+          <p>Pure Prana sells only on Amazon in the US, sold by Himalayan Farms LLC and shipped by Amazon.</p>
         </div>
       </div>
     </div>
@@ -158,15 +174,15 @@ const otherProducts = products.filter((p) => p.slug !== product.slug).slice(0, 3
   <section class="cta-section">
     <div class="section-container">
       <div class="cta-content">
-        <h2>Ready to experience {product.name}?</h2>
-        <p>Join over 50,000 happy customers who trust Pure Prana for their Ayurvedic wellness journey.</p>
+        <h2>Find {product.name} on Amazon</h2>
+        <p>Check the current price, delivery date and customer reviews on the Amazon listing.</p>
         <a
-          href={product.amazonUrl}
+          href={amazonHref}
           target="_blank"
-          rel="noopener noreferrer"
+          rel="noopener"
           class="btn-buy"
         >
-          Buy on Amazon - {product.price}
+          View on Amazon
         </a>
       </div>
     </div>
@@ -175,7 +191,7 @@ const otherProducts = products.filter((p) => p.slug !== product.slug).slice(0, 3
   <!-- Related Products -->
   <section class="related-section">
     <div class="section-container">
-      <h2>You May Also Like</h2>
+      <h2>Other Pure Prana Blends</h2>
       <div class="related-grid">
         {
           otherProducts.map((p) => (
@@ -183,7 +199,6 @@ const otherProducts = products.filter((p) => p.slug !== product.slug).slice(0, 3
               <span class="related-icon">{p.icon}</span>
               <h3>{p.name}</h3>
               <p>{p.tagline}</p>
-              <span class="related-price">{p.price}</span>
             </a>
           ))
         }
@@ -282,24 +297,9 @@ const otherProducts = products.filter((p) => p.slug !== product.slug).slice(0, 3
     margin-bottom: 1.25rem;
   }
 
-  .product-rating {
-    margin-bottom: 1.5rem;
-    font-size: 0.95rem;
-  }
 
-  .stars {
-    color: var(--color-amazon);
-    font-size: 1.1rem;
-  }
 
-  .rating-num {
-    font-weight: 700;
-    margin-left: 0.25rem;
-  }
 
-  .review-count {
-    color: var(--color-text-light);
-  }
 
   .product-description {
     font-size: 1.05rem;
@@ -335,24 +335,8 @@ const otherProducts = products.filter((p) => p.slug !== product.slug).slice(0, 3
     color: var(--color-text);
   }
 
-  .product-price-row {
-    display: flex;
-    align-items: baseline;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-  }
 
-  .product-price {
-    font-size: 2rem;
-    font-weight: 700;
-    font-family: var(--font-heading);
-    color: var(--color-primary-dark);
-  }
 
-  .price-note {
-    font-size: 0.85rem;
-    color: var(--color-text-light);
-  }
 
   .btn-buy {
     display: inline-block;
@@ -372,12 +356,6 @@ const otherProducts = products.filter((p) => p.slug !== product.slug).slice(0, 3
     box-shadow: 0 4px 12px rgba(255, 153, 0, 0.3);
   }
 
-  .guarantee {
-    margin-top: 1rem;
-    font-size: 0.85rem;
-    color: var(--color-text-light);
-    font-style: italic;
-  }
 
   .section-container {
     max-width: var(--max-width);
@@ -448,21 +426,7 @@ const otherProducts = products.filter((p) => p.slug !== product.slug).slice(0, 3
     margin-right: auto;
   }
 
-  .ingredients-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    justify-content: center;
-  }
 
-  .ingredient-tag {
-    padding: 0.6rem 1.25rem;
-    background: var(--color-primary-light);
-    color: var(--color-primary);
-    border-radius: 100px;
-    font-weight: 500;
-    font-size: 0.95rem;
-  }
 
   .quality-section {
     padding: 4rem 0;
@@ -584,9 +548,68 @@ const otherProducts = products.filter((p) => p.slug !== product.slug).slice(0, 3
     margin-bottom: 0.75rem;
   }
 
-  .related-price {
-    font-weight: 700;
-    color: var(--color-primary);
+
+  .seller-note {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+  }
+
+  .claim-disclaimer {
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    color: var(--color-text-light);
+    text-align: center;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .facts-table {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto 2rem;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.95rem;
+  }
+
+  .facts-table th,
+  .facts-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: top;
+  }
+
+  .facts-table th {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-light);
+  }
+
+  .facts-table td:last-child,
+  .facts-table th:last-child {
+    text-align: right;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+
+  .facts-notes {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: left;
+    font-size: 0.9rem;
+  }
+
+  .facts-notes dt {
+    font-weight: 600;
+    color: var(--color-primary-dark);
+    margin-top: 1rem;
+  }
+
+  .facts-notes dd {
+    color: var(--color-text-light);
   }
 
   @media (max-width: 768px) {

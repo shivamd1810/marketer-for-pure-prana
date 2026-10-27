@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { products } from "../../data/products";
+import { products, amazonDpUrl } from "../../data/products";
 import { plans, amazonReviewUrl } from "../../data/plans";
 
 // Pre-rendered 30-Day Ritual Plan pages — one per product.
@@ -80,27 +80,27 @@ const reviewUrl = amazonReviewUrl(product.amazonAsin);
       </section>
     </div>
 
-    <!-- Second yes #1 — honest review nudge (post-value, zero incentive) -->
+    <!-- Second yes #1 — neutral review request: same ask for every buyer,
+         no condition on how they feel about the product, no incentive
+         (Amazon Community Guidelines; FTC 16 CFR 465). -->
     <section class="plan-extra plan-review">
-      <h3>One quick favor — totally optional</h3>
+      <h3>One quick favor, totally optional</h3>
       <p>
-        If your blend is working out, an honest review on Amazon genuinely helps
-        a small family brand like ours, and helps the next person find us. No
-        strings, no discount attached — the plan above is yours either way.
+        Whatever you end up thinking of it, an honest review on Amazon helps
+        the next shopper decide, and it helps a small family brand like ours
+        learn what to improve. No strings and no discount attached: the plan
+        above is yours either way.
       </p>
       <p class="plan-review-actions">
-        Already love it?
-        <a href={reviewUrl} target="_blank" rel="noopener" class="plan-review-link">Leave an honest review →</a>
-        <br />
-        <span class="plan-review-alt">Not sure yet? Follow the plan first.</span>
+        <a href={reviewUrl} target="_blank" rel="noopener" class="plan-review-link">Write an honest review on Amazon →</a>
       </p>
     </section>
 
     <!-- Second yes #2 — adjacent cross-sell -->
     {crossSell && (
       <section class="plan-extra plan-crosssell">
-        <h3>People taking {product.name} often reach for this next</h3>
-        <a href={crossSell.amazonUrl} target="_blank" rel="noopener" class="plan-crosssell-card">
+        <h3>Another Pure Prana blend you might like</h3>
+        <a href={amazonDpUrl(crossSell.amazonAsin)} target="_blank" rel="noopener" class="plan-crosssell-card">
           <span class="plan-crosssell-icon">{crossSell.icon}</span>
           <span class="plan-crosssell-info">
             <strong>{crossSell.name}</strong>

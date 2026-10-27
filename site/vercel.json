@@ -20,6 +20,16 @@
       "has": [{ "type": "host", "value": "(www\\.)?thepureprana\\.com" }],
       "destination": "https://gopureprana.com/:path*",
       "permanent": false
+    },
+    {
+      "source": "/products/weight-management(/?)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/free-wellnessplan/weight-management(/?)",
+      "destination": "/free-wellnessplan/start/",
+      "permanent": true
     }
   ]
 }

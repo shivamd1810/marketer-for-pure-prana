@@ -4,15 +4,12 @@ interface Props {
   name: string;
   tagline: string;
   category: string;
-  price: string;
-  rating: number;
-  reviews: number;
+  keyHerbs: string[];
   icon: string;
   amazonUrl: string;
 }
 
-const { slug, name, tagline, category, price, rating, reviews, icon, amazonUrl } = Astro.props;
-const stars = "★".repeat(Math.floor(rating)) + (rating % 1 >= 0.5 ? "½" : "");
+const { slug, name, tagline, category, keyHerbs, icon, amazonUrl } = Astro.props;
 ---
 
 <article class="product-card">
@@ -21,16 +18,12 @@ const stars = "★".repeat(Math.floor(rating)) + (rating % 1 >= 0.5 ? "½" : "")
     <span class="card-category">{category}</span>
     <h3 class="card-title">{name}</h3>
     <p class="card-tagline">{tagline}</p>
-    <div class="card-meta">
-      <span class="card-rating">{stars} {rating}</span>
-      <span class="card-reviews">({reviews} reviews)</span>
-    </div>
-    <div class="card-price">{price}</div>
+    <p class="card-herbs">{keyHerbs.join(" · ")}</p>
   </a>
   <div class="card-actions">
-    <a href={`/products/${slug}/`} class="btn-details">Learn More</a>
-    <a href={amazonUrl} target="_blank" rel="noopener noreferrer" class="btn-amazon">
-      Buy on Amazon
+    <a href={`/products/${slug}/`} class="btn-details">See the Formula</a>
+    <a href={amazonUrl} target="_blank" rel="noopener" class="btn-amazon">
+      View on Amazon
     </a>
   </div>
 </article>
@@ -85,24 +78,14 @@ const stars = "★".repeat(Math.floor(rating)) + (rating % 1 >= 0.5 ? "½" : "")
     margin-bottom: 1rem;
   }
 
-  .card-meta {
-    font-size: 0.85rem;
-    margin-bottom: 0.5rem;
-  }
 
-  .card-rating {
-    color: var(--color-amazon);
-    font-weight: 600;
-  }
 
-  .card-reviews {
+
+
+  .card-herbs {
+    font-size: 0.8rem;
     color: var(--color-text-light);
-  }
-
-  .card-price {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--color-primary);
+    margin-bottom: 0.5rem;
   }
 
   .card-actions {

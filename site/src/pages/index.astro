@@ -1,39 +1,40 @@
 ---
 import Base from "../layouts/Base.astro";
 import ProductCard from "../components/ProductCard.astro";
-import { products } from "../data/products";
+import { products, amazonDpUrl } from "../data/products";
 ---
 
 <Base
-  title="Pure Prana Ayurvedic | Premium Plant-Based Supplements"
-  description="Discover Pure Prana's premium Ayurvedic supplements. Plant-based formulas backed by 5,000 years of ancient wisdom and modern science. GMP-certified, third-party tested. Free shipping on Amazon."
+  title="Pure Prana | Ayurvedic Herbal Supplements"
+  description="Ayurvedic herbal supplements in vegan capsules: shatavari, brahmi, safed musli, arjuna, giloy and more. Every amount listed. Made in India, sold on Amazon US."
 >
   <!-- Hero Section -->
   <section class="hero">
     <div class="hero-content">
-      <p class="hero-eyebrow">Ancient Wisdom, Modern Science</p>
-      <h1>Premium Ayurvedic<br />Supplements</h1>
+      <p class="hero-eyebrow">Ayurvedic herbs, plainly labeled</p>
+      <h1>Ayurvedic Herbal<br />Supplements</h1>
       <p class="hero-description">
-        Plant-based formulas rooted in 5,000 years of Ayurvedic tradition.
-        GMP-certified, third-party tested, and made in the USA.
+        Six formulas built around herbs from the Ayurvedic tradition, in vegetable capsules,
+        with every extract and amount listed per serving. Made in India and
+        sold in the US on Amazon.
       </p>
       <div class="hero-cta">
-        <a href="#products" class="btn btn-primary">Shop Products</a>
+        <a href="#products" class="btn btn-primary">See the Products</a>
       </div>
       <div class="hero-trust">
         <div class="trust-item">
-          <strong>50,000+</strong>
-          <span>Happy Customers</span>
+          <strong>6</strong>
+          <span>Herbal formulas</span>
         </div>
         <div class="trust-divider"></div>
         <div class="trust-item">
-          <strong>4.8/5</strong>
-          <span>Average Rating</span>
+          <strong>100%</strong>
+          <span>Vegetable capsules</span>
         </div>
         <div class="trust-divider"></div>
         <div class="trust-item">
-          <strong>98%</strong>
-          <span>Would Recommend</span>
+          <strong>Amazon</strong>
+          <span>Sold &amp; shipped</span>
         </div>
       </div>
     </div>
@@ -42,11 +43,10 @@ import { products } from "../data/products";
   <!-- Trust Bar -->
   <section class="trust-bar">
     <div class="trust-bar-inner">
-      <div class="trust-badge">GMP-Certified Facility</div>
-      <div class="trust-badge">Third-Party Tested</div>
-      <div class="trust-badge">Made in the USA</div>
-      <div class="trust-badge">60-Day Money Back</div>
-      <div class="trust-badge">Free Shipping via Amazon</div>
+      <div class="trust-badge">Made in India</div>
+      <div class="trust-badge">Vegetable Capsules</div>
+      <div class="trust-badge">Every Amount Listed</div>
+      <div class="trust-badge">Sold on Amazon US</div>
     </div>
   </section>
 
@@ -56,8 +56,9 @@ import { products } from "../data/products";
       <div class="section-header">
         <h2>Our Products</h2>
         <p>
-          Each formula combines time-tested Ayurvedic herbs with clinically
-          studied ingredients for results you can feel.
+          Each formula pairs herbs from the Ayurvedic tradition. Every product
+          page lists each extract and its amount per serving, straight from the
+          label.
         </p>
       </div>
       <div class="products-grid">
@@ -68,15 +69,18 @@ import { products } from "../data/products";
               name={product.name}
               tagline={product.tagline}
               category={product.category}
-              price={product.price}
-              rating={product.rating}
-              reviews={product.reviews}
+              keyHerbs={product.keyHerbs}
               icon={product.icon}
-              amazonUrl={product.amazonUrl}
+              amazonUrl={amazonDpUrl(product.amazonAsin)}
             />
           ))
         }
       </div>
+      <p class="products-disclaimer">
+        *These statements have not been evaluated by the Food and Drug
+        Administration. These products are not intended to diagnose, treat,
+        cure, or prevent any disease.
+      </p>
     </div>
   </section>
 
@@ -86,43 +90,44 @@ import { products } from "../data/products";
       <div class="section-header">
         <h2>Why Ayurveda?</h2>
         <p>
-          Ayurveda is the world's oldest holistic healing system, originating
-          over 5,000 years ago in India. Here's why millions are turning to
-          Ayurvedic wellness.
+          Ayurveda is one of the world's oldest traditional wellness systems.
+          It began in India more than 3,000 years ago and sees diet, daily
+          routine and herbs as one practice.
         </p>
       </div>
       <div class="why-grid">
         <div class="why-card">
           <div class="why-icon">🌱</div>
-          <h3>Plant-Based & Natural</h3>
+          <h3>Herbal Extracts</h3>
           <p>
-            Every ingredient comes from nature. No synthetic fillers, no
-            artificial additives, no harsh chemicals. Just pure botanical power.
+            Each formula is built around herbal extracts, in a vegetable capsule.
+            The capsule and any other ingredients are listed on every product
+            page.
           </p>
         </div>
         <div class="why-card">
-          <div class="why-icon">🔬</div>
-          <h3>Clinically Studied</h3>
+          <div class="why-icon">📋</div>
+          <h3>Every Amount Listed</h3>
           <p>
-            Our formulas are backed by 15+ clinical studies. Ancient herbs
-            validated by modern science for proven efficacy.
+            We publish each extract, its ratio and its amount per serving,
+            exactly as on the Supplement Facts panel.
           </p>
         </div>
         <div class="why-card">
           <div class="why-icon">⚖️</div>
-          <h3>Holistic Balance</h3>
+          <h3>Part of a Routine</h3>
           <p>
-            Ayurveda treats the root cause, not just symptoms. Our supplements
-            work with your body's natural intelligence to restore balance.
+            Ayurveda looks at sleep, food and movement together. Our
+            supplements are one part of a daily routine, not a replacement for
+            it.
           </p>
         </div>
         <div class="why-card">
-          <div class="why-icon">🏭</div>
-          <h3>Pharmaceutical-Grade Quality</h3>
+          <div class="why-icon">🇮🇳</div>
+          <h3>Made in India</h3>
           <p>
-            Manufactured in a GMP-certified, FDA-registered facility in
-            California. Every batch is third-party tested for purity and
-            potency.
+            Our formulas are made in India, where Ayurveda comes from, and
+            imported finished and sealed by Himalayan Farms LLC.
           </p>
         </div>
       </div>
@@ -135,18 +140,14 @@ import { products } from "../data/products";
       <div class="about-content">
         <h2>About Pure Prana</h2>
         <p>
-          Pure Prana was born from a simple belief: everyone deserves access to
-          the healing power of Ayurveda, backed by the rigor of modern science.
+          Pure Prana is an Ayurvedic herbal supplement brand of Himalayan Farms
+          LLC, a small Washington company based in Spokane.
         </p>
         <p>
-          We source the finest botanical ingredients, manufacture to
-          pharmaceutical-grade standards in our California facility, and
-          third-party test every batch. The result? Supplements you can trust to
-          deliver real results.
-        </p>
-        <p>
-          With over 50,000 happy customers and a 4.8-star average rating, Pure
-          Prana is the trusted choice for Ayurvedic wellness.
+          Our capsules are made in India and sold in the United States on
+          Amazon, sold by Himalayan Farms LLC and shipped by Amazon. Every
+          product page on this site lists the full formula from the label, so
+          you know exactly what is in the bottle before you buy.
         </p>
         <a href="#products" class="btn btn-primary">Explore Our Products</a>
       </div>
@@ -155,6 +156,13 @@ import { products } from "../data/products";
 </Base>
 
 <style>
+  .products-disclaimer {
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    color: var(--color-text-light);
+    text-align: center;
+  }
+
   .hero {
     background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-bg-warm) 50%, var(--color-accent-light) 100%);
     padding: 6rem 1.5rem 5rem;

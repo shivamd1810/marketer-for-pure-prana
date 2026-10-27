@@ -9,7 +9,6 @@ import { products } from "../../data/products";
 
 const validSlugs = products.map((p) => p.slug);
 const productNames = Object.fromEntries(products.map((p) => [p.slug, p.name]));
-const totalReviews = products.reduce((sum, p) => sum + p.reviews, 0);
 ---
 
 <Base
@@ -42,7 +41,7 @@ const totalReviews = products.reduce((sum, p) => sum + p.reviews, 0);
         />
         <button type="submit" class="wp-button" data-cta>Get My Free Plan →</button>
         <p class="wp-microtrust">
-          Opens instantly on the next screen · 4.7★ from {totalReviews}+ buyers · We'll never sell your email.
+          Opens instantly on the next screen · We'll never sell your email.
         </p>
         <p class="wp-consent">
           By subscribing, you agree to receive emails from Pure Prana Ayurvedic.
@@ -63,7 +62,7 @@ const totalReviews = products.reduce((sum, p) => sum + p.reviews, 0);
           <button class="wp-picker-card" data-slug={product.slug} type="button">
             <span class="wp-picker-icon">{product.icon}</span>
             <span class="wp-picker-name">{product.name}</span>
-            <span class="wp-picker-tagline">{product.tagline}</span>
+            <span class="wp-picker-tagline">{product.keyHerbs.slice(0, 3).join(", ")}</span>
           </button>
         ))}
       </div>
@@ -90,11 +89,10 @@ const totalReviews = products.reduce((sum, p) => sum + p.reviews, 0);
     <div class="wp-container">
       <h3>You already paid for the bottle.</h3>
       <p>
-        Taking it wrong — empty stomach, skipped days, quitting at day five — is
+        Taking it wrong — random timing, skipped days, quitting at day five — is
         the difference between a bottle that does nothing and one that earns its
         place in your routine. This plan makes sure you get every dollar of what
-        you already bought. A one-on-one Ayurvedic consult runs $75+. Yours is
-        free, because you're already a customer.
+        you already bought. It's free, because you're already a customer.
       </p>
     </div>
   </section>
@@ -102,8 +100,7 @@ const totalReviews = products.reduce((sum, p) => sum + p.reviews, 0);
   <!-- D — trust strip -->
   <section class="wp-trust step1-only">
     <span>🌿 Rooted in 5,000 years of Ayurveda</span>
-    <span>🔬 Third-party tested, GMP-certified facility</span>
-    <span>👥 Trusted by 5,000+ customers</span>
+    <span>📋 Dosing straight from your label</span>
     <span>🔒 Your email stays private</span>
   </section>
 
