@@ -3,7 +3,8 @@
 // label-checked product data the pages use, so it cannot drift from them.
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
-import { products, amazonDpUrl } from "../data/products";
+import { products } from "../data/products";
+import { amazonLink } from "../data/attribution";
 import { brand, brandFaq, SITE_URL, FDA_DISCLAIMER } from "../data/brand";
 
 export const GET: APIRoute = async () => {
@@ -29,7 +30,7 @@ export const GET: APIRoute = async () => {
     lines.push("");
     lines.push(`### ${brand.name} ${p.name}`);
     lines.push(`- Page: ${SITE_URL}/products/${p.slug}/`);
-    lines.push(`- Amazon: ${amazonDpUrl(p.amazonAsin)} (ASIN ${p.amazonAsin})`);
+    lines.push(`- Buy on Amazon: ${amazonLink(p.amazonAsin)} (ASIN ${p.amazonAsin})`);
     lines.push(`- What it is for: ${p.tagline}`);
     lines.push(`- Serving size: ${p.servingSize}; ${p.servingsPerContainer} servings; ${p.capsules} capsules per bottle.`);
     lines.push(`- Per serving: ${p.ingredients.map((i) => `${i.name} ${i.amount}`).join("; ")}.`);

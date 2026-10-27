@@ -15,13 +15,14 @@
   }
 
   /**
-   * Decorate an Amazon link with UTM parameters for on-site tracking
-   * and optional Amazon Attribution tag.
+   * Decorate an Amazon link with UTM parameters for on-site (GA4) tracking.
+   * Skips review links and never touches the Amazon Attribution query.
    */
   function decorateAmazonLink(anchor) {
     try {
       var href = anchor.getAttribute("href");
       if (!href || href.indexOf("amazon.com") === -1) return;
+      if (href.indexOf("/review/") !== -1) return;
 
       var url = new URL(href);
 
@@ -44,11 +45,8 @@
         url.searchParams.set("utm_content", slug + "_" + slugify(linkText));
       }
 
-      // Amazon Attribution tag (set via data attribute on body or hardcoded)
-      var attrTag = document.body.getAttribute("data-amazon-attribution") || "";
-      if (attrTag && !url.searchParams.has("maas")) {
-        url.searchParams.set("maas", attrTag);
-      }
+      // Amazon Attribution tags are set per ASIN at build time
+      // (src/data/attribution.ts), so this script never adds or changes maas.
 
       anchor.setAttribute("href", url.toString());
     } catch (e) {

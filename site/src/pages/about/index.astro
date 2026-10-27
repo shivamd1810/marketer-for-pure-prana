@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import { brand, brandFaq, SITE_URL } from "../../data/brand";
 import { products } from "../../data/products";
+import { amazonStoreLink } from "../../data/attribution";
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -49,7 +50,7 @@ const aboutPage = {
         <dt>Where to buy</dt>
         <dd>
           Amazon US only, sold by Himalayan Farms LLC and shipped by Amazon
-          (<a href={brand.amazonStoreUrl} target="_blank" rel="noopener">Pure Prana Store on Amazon</a>)
+          (<a href={amazonStoreLink(brand.amazonStoreUrl)} target="_blank" rel="noopener">Pure Prana Store on Amazon</a>)
         </dd>
         <dt>Capsules</dt>
         <dd>Vegetable capsules on every product</dd>

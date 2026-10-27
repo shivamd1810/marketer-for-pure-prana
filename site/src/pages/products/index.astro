@@ -1,7 +1,8 @@
 ---
 import Base from "../../layouts/Base.astro";
 import ProductCard from "../../components/ProductCard.astro";
-import { products, amazonDpUrl } from "../../data/products";
+import { amazonLink } from "../../data/attribution";
+import { products } from "../../data/products";
 import { SITE_URL } from "../../data/brand";
 
 const itemList = {
@@ -45,7 +46,7 @@ const itemList = {
               category={product.category}
               keyHerbs={product.keyHerbs}
               icon={product.icon}
-              amazonUrl={amazonDpUrl(product.amazonAsin)}
+              amazonUrl={amazonLink(product.amazonAsin)}
             />
           ))
         }

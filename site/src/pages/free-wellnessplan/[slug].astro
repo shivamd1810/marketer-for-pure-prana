@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { products, amazonDpUrl } from "../../data/products";
+import { products } from "../../data/products";
+import { amazonLink } from "../../data/attribution";
 import { plans, amazonReviewUrl } from "../../data/plans";
 
 // Pre-rendered 30-Day Ritual Plan pages — one per product.
@@ -101,7 +102,7 @@ const reviewUrl = amazonReviewUrl(product.amazonAsin);
     {crossSell && (
       <section class="plan-extra plan-crosssell">
         <h3>Another Pure Prana blend you might like</h3>
-        <a href={amazonDpUrl(crossSell.amazonAsin)} target="_blank" rel="noopener" class="plan-crosssell-card">
+        <a href={amazonLink(crossSell.amazonAsin)} target="_blank" rel="noopener" class="plan-crosssell-card">
           <span class="plan-crosssell-icon">{crossSell.icon}</span>
           <span class="plan-crosssell-info">
             <strong>{crossSell.name}</strong>
