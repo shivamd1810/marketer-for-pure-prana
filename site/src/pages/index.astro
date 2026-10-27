@@ -2,11 +2,23 @@
 import Base from "../layouts/Base.astro";
 import ProductCard from "../components/ProductCard.astro";
 import { products, amazonDpUrl } from "../data/products";
+import { brandFaq } from "../data/brand";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: brandFaq.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
 ---
 
 <Base
   title="Pure Prana | Ayurvedic Herbal Supplements"
   description="Ayurvedic herbal supplements in vegan capsules: shatavari, brahmi, safed musli, arjuna, giloy and more. Every amount listed. Made in India, sold on Amazon US."
+  jsonLd={[faqSchema]}
 >
   <!-- Hero Section -->
   <section class="hero">
@@ -149,13 +161,54 @@ import { products, amazonDpUrl } from "../data/products";
           product page on this site lists the full formula from the label, so
           you know exactly what is in the bottle before you buy.
         </p>
-        <a href="#products" class="btn btn-primary">Explore Our Products</a>
+        <a href="/about/" class="btn btn-primary">More About Us</a>
+      </div>
+    </div>
+  </section>
+  <!-- FAQ -->
+  <section id="faq" class="home-faq">
+    <div class="section-container">
+      <div class="section-header">
+        <h2>Questions About Pure Prana</h2>
+      </div>
+      <div class="home-faq-list">
+        {brandFaq.map((f) => (
+          <details class="home-faq-item">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
       </div>
     </div>
   </section>
 </Base>
 
 <style>
+  .home-faq {
+    padding: 4rem 1.5rem;
+  }
+
+  .home-faq-list {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .home-faq-item {
+    border-bottom: 1px solid var(--color-border);
+    padding: 1rem 0;
+  }
+
+  .home-faq-item summary {
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--color-primary-dark);
+  }
+
+  .home-faq-item p {
+    margin-top: 0.75rem;
+    line-height: 1.6;
+  }
+
   .products-disclaimer {
     margin-top: 2rem;
     font-size: 0.8rem;

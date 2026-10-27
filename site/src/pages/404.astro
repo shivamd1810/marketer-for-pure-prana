@@ -1,0 +1,45 @@
+---
+import Base from "../layouts/Base.astro";
+import { products } from "../data/products";
+---
+
+<Base
+  title="Page Not Found | Pure Prana"
+  description="This page does not exist. Browse Pure Prana Ayurvedic supplements and guides."
+  noindex={true}
+>
+  <section class="nf">
+    <h1>We couldn't find that page</h1>
+    <p>It may have moved. Here is where to go next:</p>
+    <ul>
+      <li><a href="/products/">All products</a></li>
+      {products.map((p) => <li><a href={`/products/${p.slug}/`}>{p.name}</a></li>)}
+      <li><a href="/blog/">Guides to Ayurvedic herbs</a></li>
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+  }
+
+  .nf h1 {
+    font-size: 2rem;
+    color: var(--color-primary-dark);
+    margin-bottom: 1rem;
+  }
+
+  .nf ul {
+    margin-top: 1rem;
+    padding-left: 1.2rem;
+    line-height: 2;
+  }
+
+  .nf a {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+</style>

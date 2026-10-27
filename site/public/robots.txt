@@ -1,4 +1,8 @@
+# gopureprana.com: all search and AI answer-engine crawlers are welcome
+# (Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot...).
 User-agent: *
 Allow: /
+Disallow: /api/
 
+# Plain-text facts for AI assistants: https://gopureprana.com/llms.txt
 Sitemap: https://gopureprana.com/sitemap-index.xml

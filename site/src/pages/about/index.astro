@@ -1,0 +1,171 @@
+---
+import Base from "../../layouts/Base.astro";
+import { brand, brandFaq, SITE_URL } from "../../data/brand";
+import { products } from "../../data/products";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: brandFaq.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
+const aboutPage = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  url: `${SITE_URL}/about/`,
+  name: "About Pure Prana",
+  about: { "@id": `${SITE_URL}/#organization` },
+};
+---
+
+<Base
+  title="About Pure Prana and Himalayan Farms LLC | Pure Prana"
+  description="Who is behind Pure Prana: Himalayan Farms LLC of Spokane, WA. Our Ayurvedic supplements are made in India and sold only on Amazon US. Facts and contact."
+  jsonLd={[aboutPage, faqSchema]}
+>
+  <section class="about-hero">
+    <div class="about-container">
+      <h1>About Pure Prana</h1>
+      <p class="lead">{brand.description}</p>
+    </div>
+  </section>
+
+  <section class="about-body">
+    <div class="about-container">
+      <h2>The facts</h2>
+      <dl class="facts">
+        <dt>Brand</dt>
+        <dd>Pure Prana</dd>
+        <dt>Company</dt>
+        <dd>Himalayan Farms LLC (DBA Pure Prana), a Washington limited liability company</dd>
+        <dt>Based in</dt>
+        <dd>Spokane, Washington, USA</dd>
+        <dt>Where products are made</dt>
+        <dd>India, by contract manufacturers; imported finished and sealed</dd>
+        <dt>Where to buy</dt>
+        <dd>
+          Amazon US only, sold by Himalayan Farms LLC and shipped by Amazon
+          (<a href={brand.amazonStoreUrl} target="_blank" rel="noopener">Pure Prana Store on Amazon</a>)
+        </dd>
+        <dt>Capsules</dt>
+        <dd>Vegetable capsules on every product</dd>
+        <dt>Products</dt>
+        <dd>
+          <ul>
+            {products.map((p) => (
+              <li><a href={`/products/${p.slug}/`}>{p.name}</a>: {p.keyHerbs.join(", ")}</li>
+            ))}
+          </ul>
+        </dd>
+        <dt>Contact</dt>
+        <dd>
+          <a href={`mailto:${brand.email}`}>{brand.email}</a>. For an order,
+          please contact us through your Amazon order page (Contact seller),
+          so we can see the order details.
+        </dd>
+      </dl>
+
+      <h2>How we write about herbs</h2>
+      <p>
+        We describe how each herb is traditionally used in Ayurveda and, where
+        it exists, what published research has looked at, with links to the
+        studies. We do not claim that any product treats, cures or prevents a
+        disease. Every product page lists the full formula from its label, so
+        what you read here matches what is in the bottle.
+      </p>
+
+      <h2>Questions people ask about Pure Prana</h2>
+      <div class="faq-list">
+        {brandFaq.map((f) => (
+          <details class="faq-item" open>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .about-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .about-hero {
+    background: var(--color-bg-warm);
+    padding: 3.5rem 0 2.5rem;
+  }
+
+  .about-hero h1 {
+    font-size: 2.4rem;
+    color: var(--color-primary-dark);
+    margin-bottom: 1rem;
+  }
+
+  .lead {
+    font-size: 1.15rem;
+    color: var(--color-text);
+  }
+
+  .about-body {
+    padding: 3rem 0 4rem;
+  }
+
+  .about-body h2 {
+    font-size: 1.6rem;
+    color: var(--color-primary-dark);
+    margin: 2.5rem 0 1rem;
+  }
+
+  .about-body p {
+    line-height: 1.7;
+  }
+
+  .about-body a {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: minmax(140px, 220px) 1fr;
+    gap: 0.75rem 1.5rem;
+  }
+
+  .facts dt {
+    font-weight: 600;
+    color: var(--color-primary-dark);
+  }
+
+  .facts ul {
+    padding-left: 1.1rem;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--color-border);
+    padding: 1rem 0;
+  }
+
+  .faq-item summary {
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--color-primary-dark);
+  }
+
+  .faq-item p {
+    margin-top: 0.75rem;
+  }
+
+  @media (max-width: 600px) {
+    .facts {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -4,7 +4,7 @@
   ],
   "redirects": [
     {
-      "source": "/lthanks",
+      "source": "/lthanks(/?)",
       "has": [{ "type": "host", "value": "(www\\.)?thepureprana\\.com" }],
       "destination": "https://gopureprana.com/free-wellnessplan",
       "permanent": false
@@ -13,17 +13,17 @@
       "source": "/",
       "has": [{ "type": "host", "value": "(www\\.)?thepureprana\\.com" }],
       "destination": "https://gopureprana.com/",
-      "permanent": false
+      "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "(www\\.)?thepureprana\\.com" }],
-      "destination": "https://gopureprana.com/:path*",
-      "permanent": false
+      "destination": "https://gopureprana.com/$1",
+      "permanent": true
     },
     {
       "source": "/products/weight-management(/?)",
-      "destination": "/",
+      "destination": "/products/",
       "permanent": true
     },
     {

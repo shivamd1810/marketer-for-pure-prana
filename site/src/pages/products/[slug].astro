@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { products, amazonDpUrl } from "../../data/products";
+import { brand, SITE_URL } from "../../data/brand";
 import type { Product } from "../../data/products";
 
 export function getStaticPaths() {
@@ -18,18 +19,65 @@ const { product } = Astro.props;
 const otherProducts = products.filter((p) => p.slug !== product.slug).slice(0, 3);
 const amazonHref = amazonDpUrl(product.amazonAsin);
 const supplyDays = product.servingsPerContainer;
+const pageUrl = `${SITE_URL}/products/${product.slug}/`;
+
+// Product + DietarySupplement entity. No offers/aggregateRating: the site
+// does not sell directly, and Google does not allow marking up ratings
+// collected on another site (Amazon).
+const productSchema = {
+  "@context": "https://schema.org",
+  "@type": ["Product", "DietarySupplement"],
+  "@id": `${pageUrl}#product`,
+  name: `Pure Prana ${product.name}`,
+  description: product.description,
+  url: pageUrl,
+  brand: { "@type": "Brand", name: brand.name },
+  category: product.category,
+  countryOfOrigin: { "@type": "Country", name: "India" },
+  identifier: { "@type": "PropertyValue", propertyID: "ASIN", value: product.amazonAsin },
+  activeIngredient: product.ingredients.map((i) => `${i.name} ${i.amount}`).join("; "),
+  recommendedIntake: product.directions,
+  safetyConsideration: product.warnings,
+  isRelatedTo: products
+    .filter((p) => p.slug !== product.slug)
+    .map((p) => ({ "@id": `${SITE_URL}/products/${p.slug}/#product` })),
+  // The Amazon detail page identifies the same product.
+  sameAs: [amazonDpUrl(product.amazonAsin)],
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+    { "@type": "ListItem", position: 2, name: "Products", item: `${SITE_URL}/products/` },
+    { "@type": "ListItem", position: 3, name: product.name, item: pageUrl },
+  ],
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: product.faq.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
 ---
 
 <Base
   title={`${product.seoTitle} | Pure Prana`}
   description={product.seoDescription}
+  ogType="product"
+  jsonLd={[productSchema, breadcrumbSchema, faqSchema]}
 >
   <!-- Breadcrumb -->
   <nav class="breadcrumb" aria-label="Breadcrumb">
     <div class="breadcrumb-inner">
       <a href="/">Home</a>
       <span>/</span>
-      <a href="/#products">Products</a>
+      <a href="/products/">Products</a>
       <span>/</span>
       <span class="current">{product.name}</span>
     </div>
@@ -142,6 +190,23 @@ const supplyDays = product.servingsPerContainer;
         <dt>Before you start</dt>
         <dd>{product.warnings}</dd>
       </dl>
+    </div>
+  </section>
+
+  <!-- FAQ (answer-first; mirrored in FAQPage JSON-LD) -->
+  <section class="faq-section" id="faq">
+    <div class="section-container">
+      <h2>{product.name}: Questions &amp; Answers</h2>
+      <div class="faq-list">
+        {
+          product.faq.map((f) => (
+            <details class="faq-item">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
     </div>
   </section>
 
@@ -610,6 +675,40 @@ const supplyDays = product.servingsPerContainer;
 
   .facts-notes dd {
     color: var(--color-text-light);
+  }
+
+  .faq-section {
+    padding: 4rem 0;
+    background: #fff;
+  }
+
+  .faq-section h2 {
+    font-size: 2rem;
+    color: var(--color-primary-dark);
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .faq-list {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--color-border);
+    padding: 1rem 0;
+  }
+
+  .faq-item summary {
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--color-primary-dark);
+  }
+
+  .faq-item p {
+    margin-top: 0.75rem;
+    color: var(--color-text);
+    line-height: 1.6;
   }
 
   @media (max-width: 768px) {

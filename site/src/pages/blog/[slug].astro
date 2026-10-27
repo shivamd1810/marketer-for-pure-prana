@@ -18,8 +18,13 @@ const { Content } = await render(post);
   title={post.data.title}
   description={post.data.description}
   publishDate={post.data.publishDate}
+  updatedDate={post.data.updatedDate}
   author={post.data.author}
   keywords={post.data.keywords}
+  relatedProducts={post.data.relatedProducts}
+  summary={post.data.summary}
+  faq={post.data.faq}
+  sources={post.data.sources}
 >
   <Content />
 </BlogPost>

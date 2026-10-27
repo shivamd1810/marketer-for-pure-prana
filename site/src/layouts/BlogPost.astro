@@ -1,17 +1,56 @@
 ---
 import Base from "./Base.astro";
 import EmailSignup from "../components/EmailSignup.astro";
+import { products } from "../data/products";
+import { SITE_URL } from "../data/brand";
+
+interface FaqItem {
+  q: string;
+  a: string;
+}
+
+interface SourceItem {
+  title: string;
+  url: string;
+}
 
 interface Props {
   title: string;
   description: string;
   publishDate: string;
+  updatedDate?: string;
   author: string;
   keywords: string[];
+  relatedProducts?: string[];
+  summary?: string;
+  faq?: FaqItem[];
+  sources?: SourceItem[];
 }
 
-const { title, description, publishDate, author, keywords } = Astro.props;
-const canonicalUrl = new URL(Astro.url.pathname, "https://gopureprana.com").href;
+const {
+  title,
+  description,
+  publishDate,
+  updatedDate,
+  author,
+  keywords,
+  relatedProducts = [],
+  summary,
+  faq = [],
+  sources = [],
+} = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, SITE_URL).href;
+const modified = updatedDate ?? publishDate;
+const related = relatedProducts
+  .map((slug) => products.find((p) => p.slug === slug))
+  .filter((p) => p !== undefined);
+const fmt = (d: string) =>
+  new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
 
 const articleSchema = {
   "@context": "https://schema.org",
@@ -20,40 +59,120 @@ const articleSchema = {
   description: description,
   author: {
     "@type": "Organization",
-    name: "Pure Prana Ayurvedic",
-    url: "https://gopureprana.com",
+    name: "Pure Prana",
+    url: `${SITE_URL}/about/`,
   },
-  publisher: {
-    "@type": "Organization",
-    name: "Pure Prana Ayurvedic",
-    url: "https://gopureprana.com",
-  },
+  publisher: { "@id": `${SITE_URL}/#organization` },
   datePublished: publishDate,
-  dateModified: publishDate,
+  dateModified: modified,
   mainEntityOfPage: canonicalUrl,
   keywords: keywords.join(", "),
+  ...(sources.length
+    ? { citation: sources.map((s) => ({ "@type": "CreativeWork", name: s.title, url: s.url })) }
+    : {}),
 };
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+    { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog/` },
+    { "@type": "ListItem", position: 3, name: title, item: canonicalUrl },
+  ],
+};
+
+const faqSchema = faq.length
+  ? {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faq.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    }
+  : null;
+
+const jsonLd = [articleSchema, breadcrumbSchema, ...(faqSchema ? [faqSchema] : [])];
 ---
 
-<Base title={`${title} | Pure Prana Ayurvedic Blog`} description={description} canonical={canonicalUrl}>
-  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
-
+<Base
+  title={`${title} | Pure Prana`}
+  description={description}
+  canonical={canonicalUrl}
+  ogType="article"
+  jsonLd={jsonLd}
+>
   <article class="blog-post">
     <div class="blog-post-header">
       <div class="blog-post-header-inner">
-        <nav class="breadcrumb">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="/">Home</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; <span>{title}</span>
         </nav>
         <h1>{title}</h1>
         <div class="blog-post-meta">
           <span class="blog-post-author">By {author}</span>
-          <span class="blog-post-date">{new Date(publishDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+          <span class="blog-post-date">Published <time datetime={publishDate}>{fmt(publishDate)}</time></span>
+          {updatedDate && updatedDate !== publishDate && (
+            <span class="blog-post-date">Updated <time datetime={updatedDate}>{fmt(updatedDate)}</time></span>
+          )}
         </div>
       </div>
     </div>
 
+    {summary && (
+      <div class="blog-post-summary">
+        <p><strong>In short:</strong> {summary}</p>
+      </div>
+    )}
+
     <div class="blog-post-content">
       <slot />
+    </div>
+
+    {faq.length > 0 && (
+      <section class="blog-post-faq">
+        <h2>Frequently asked questions</h2>
+        {faq.map((f) => (
+          <details class="blog-faq-item">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </section>
+    )}
+
+    {sources.length > 0 && (
+      <section class="blog-post-sources">
+        <h2>Sources</h2>
+        <ol>
+          {sources.map((src) => (
+            <li><a href={src.url} target="_blank" rel="noopener">{src.title}</a></li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    {related.length > 0 && (
+      <section class="blog-post-related">
+        <h2>Related Pure Prana products</h2>
+        <ul>
+          {related.map((p) => (
+            <li><a href={`/products/${p!.slug}/`}>{p!.name}</a>: {p!.keyHerbs.join(", ")}</li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <div class="blog-post-disclaimer">
+      <p>
+        This article is for general education and is not medical advice. Talk
+        to your doctor before starting a supplement, especially if you are
+        pregnant, nursing or taking medication. *These statements have not
+        been evaluated by the Food and Drug Administration. These products are
+        not intended to diagnose, treat, cure, or prevent any disease.
+      </p>
     </div>
 
     <div class="blog-post-newsletter">
@@ -67,12 +186,78 @@ const articleSchema = {
     <div class="blog-post-cta">
       <h3>Discover Pure Prana Ayurvedic Supplements</h3>
       <p>Ayurvedic herbal supplements in vegetable capsules, with every amount listed per serving. Made in India, sold on Amazon US.</p>
-      <a href="/#products" class="btn btn-primary">Shop All Products</a>
+      <a href="/products/" class="btn btn-primary">Shop All Products</a>
     </div>
   </article>
 </Base>
 
 <style>
+  .blog-post-summary,
+  .blog-post-faq,
+  .blog-post-sources,
+  .blog-post-related,
+  .blog-post-disclaimer {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .blog-post-summary {
+    margin-top: 2rem;
+  }
+
+  .blog-post-summary p {
+    background: var(--color-primary-light);
+    border-left: 4px solid var(--color-primary);
+    padding: 1rem 1.25rem;
+    border-radius: 6px;
+    line-height: 1.6;
+  }
+
+  .blog-post-faq h2,
+  .blog-post-sources h2,
+  .blog-post-related h2 {
+    font-size: 1.5rem;
+    color: var(--color-primary-dark);
+    margin: 2.5rem 0 1rem;
+  }
+
+  .blog-faq-item {
+    border-bottom: 1px solid var(--color-border);
+    padding: 0.9rem 0;
+  }
+
+  .blog-faq-item summary {
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--color-primary-dark);
+  }
+
+  .blog-faq-item p {
+    margin-top: 0.6rem;
+    line-height: 1.6;
+  }
+
+  .blog-post-sources ol,
+  .blog-post-related ul {
+    padding-left: 1.25rem;
+    line-height: 1.8;
+    font-size: 0.95rem;
+  }
+
+  .blog-post-sources a,
+  .blog-post-related a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    word-break: break-word;
+  }
+
+  .blog-post-disclaimer p {
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    color: var(--color-text-light);
+  }
+
   .blog-post-header {
     background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-bg-warm) 100%);
     padding: 3rem 1.5rem 2.5rem;

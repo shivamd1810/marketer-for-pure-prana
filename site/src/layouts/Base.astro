@@ -1,20 +1,58 @@
 ---
 import EmailSignup from "../components/EmailSignup.astro";
+import { brand, SITE_URL } from "../data/brand";
 
 interface Props {
   title: string;
   description: string;
+  /** Absolute canonical URL. Defaults to this page's own URL on gopureprana.com. */
   canonical?: string;
+  /** Keep thank-you, post-purchase and utility pages out of search results. */
+  noindex?: boolean;
+  /** Extra JSON-LD objects for this page (Product, FAQPage, Article...). */
+  jsonLd?: Record<string, unknown>[];
+  ogType?: string;
 }
 
-const { title, description, canonical } = Astro.props;
-const siteUrl = "https://gopureprana.com";
+const { title, description, canonical, noindex = false, jsonLd = [], ogType = "website" } = Astro.props;
+// Self-referencing canonical on the primary host. This also de-duplicates
+// thepureprana.com, pure-prana-website.vercel.app, /index.html and
+// no-trailing-slash variants that serve the same HTML.
+const pathname = Astro.url.pathname.replace(/index\.html$/, "");
+const canonicalUrl = canonical ?? new URL(pathname, SITE_URL).href;
+
+const siteGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: brand.name,
+      legalName: brand.legalName,
+      url: `${SITE_URL}/`,
+      description: brand.description,
+      email: brand.email,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: brand.location.locality,
+        addressRegion: brand.location.region,
+        addressCountry: brand.location.country,
+      },
+      sameAs: [brand.amazonStoreUrl],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: brand.name,
+      inLanguage: "en-US",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+  ],
+};
 
 // GA4 Measurement ID — replace G-XXXXXXXXXX with your actual GA4 ID
 const GA4_ID = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID || "G-XXXXXXXXXX";
-
-// Amazon Attribution tag — set in env or leave empty until configured
-const AMAZON_ATTRIBUTION = import.meta.env.PUBLIC_AMAZON_ATTRIBUTION_TAG || "";
 ---
 
 <!doctype html>
@@ -24,17 +62,25 @@ const AMAZON_ATTRIBUTION = import.meta.env.PUBLIC_AMAZON_ATTRIBUTION_TAG || "";
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <title>{title}</title>
-    {canonical && <link rel="canonical" href={canonical} />}
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonicalUrl} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="Pure Prana" />
+    <meta name="twitter:card" content="summary" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
       rel="stylesheet"
     />
+    <script type="application/ld+json" set:html={JSON.stringify(siteGraph)} />
+    {jsonLd.map((block) => (
+      <script type="application/ld+json" set:html={JSON.stringify(block)} />
+    ))}
 
     <!-- Google Analytics 4 -->
     {GA4_ID !== "G-XXXXXXXXXX" && (
@@ -53,7 +99,7 @@ const AMAZON_ATTRIBUTION = import.meta.env.PUBLIC_AMAZON_ATTRIBUTION_TAG || "";
       </Fragment>
     )}
   </head>
-  <body data-amazon-attribution={AMAZON_ATTRIBUTION}>
+<body>
     <header class="site-header">
       <nav class="nav-container">
         <a href="/" class="logo">
@@ -61,11 +107,11 @@ const AMAZON_ATTRIBUTION = import.meta.env.PUBLIC_AMAZON_ATTRIBUTION_TAG || "";
           <span class="logo-text">Pure Prana</span>
         </a>
         <ul class="nav-links">
-          <li><a href="/#products">Products</a></li>
+          <li><a href="/products/">Products</a></li>
           <li><a href="/blog/">Blog</a></li>
           <li><a href="/wellness-guide/" class="nav-cta">Free Guide</a></li>
           <li><a href="/#why-ayurveda">Why Ayurveda</a></li>
-          <li><a href="/#about">About</a></li>
+          <li><a href="/about/">About</a></li>
         </ul>
       </nav>
     </header>
@@ -104,7 +150,8 @@ const AMAZON_ATTRIBUTION = import.meta.env.PUBLIC_AMAZON_ATTRIBUTION_TAG || "";
               <li><a href="/blog/">Wellness Blog</a></li>
               <li><a href="/blog/ashwagandha-benefits-and-uses/">Ashwagandha Guide</a></li>
               <li><a href="/blog/triphala-benefits/">Triphala Benefits</a></li>
-              <li><a href="/#why-ayurveda">Why Ayurveda</a></li>
+              <li><a href="/about/">About Pure Prana</a></li>
+              <li><a href="/llms.txt">Facts for AI assistants</a></li>
             </ul>
           </div>
           <div class="footer-col">
