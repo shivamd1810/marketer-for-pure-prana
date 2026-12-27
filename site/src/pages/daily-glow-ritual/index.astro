@@ -1,0 +1,8 @@
+---
+import RitualBoxPage from "../../components/RitualBoxPage.astro";
+import { getRitual } from "../../data/rituals";
+
+const ritual = getRitual("daily-glow-ritual");
+---
+
+<RitualBoxPage ritual={ritual} />

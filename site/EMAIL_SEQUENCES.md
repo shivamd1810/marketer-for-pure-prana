@@ -1,116 +1,117 @@
-# Pure Prana Email Welcome Sequence
+# Pure Prana Email Welcome Sequence (Compliant Draft)
 
-Configure these 3 emails in your email service (Buttondown, ConvertKit, or Mailchimp).
-Each email triggers after signup, spaced 2 days apart.
+Configure these 3 emails in your marketing Email Service Provider (ESP) — **sending from an isolated subdomain (`mail.gopureprana.com`)**, never from cold wholesale `hello@gopureprana.com`.
+
+Each email triggers after signup on `gopureprana.com`, spaced 2 days apart.
+
+> **Compliance guardrails (FDA DSHEA / FTC / Amazon):**
+> - Structure/function language only — zero disease claims.
+> - Origin: Made in India (never "Made in the USA" or "California facility").
+> - Zero fabricated ratings, star counts, review quotes, or customer counts.
+> - Zero sentiment-gated or incentivized Amazon review requests.
+> - Product ingredients must match `src/data/products.ts` (including FBA lot `R25640` for `B0DZ23LJGJ`: Shatavari 300 mg & Ashwagandha 150 mg only).
+> - Never link blocked/deactivated SKU `B0G3KKQ53V` (Green Tea & Garcinia).
+> - Only enable a promo code after confirming it is active in Amazon Seller Central.
 
 ---
 
 ## Email 1: Welcome + Guide Delivery (Immediate)
 
-**Subject:** Your Free Ayurvedic Wellness Guide is Here
-**Preview:** Plus a special 10% discount on your first order
+**Subject:** Your Free Ayurvedic Wellness Guide is ready
+**Preview:** Daily routines, herb profiles, and simple recipes from Pure Prana
 
 Hi {first_name|there},
 
-Welcome to the Pure Prana family!
+Welcome to Pure Prana!
 
-Your **Ayurvedic Wellness Guide** is attached to this email. Here's what you'll find inside:
+Your free **15-page Ayurvedic Wellness Guide** is ready to download anytime:
 
-- **Morning & evening Ayurvedic routines** for natural balance
-- **10 essential herb profiles** (Ashwagandha, Triphala, Brahmi & more)
-- **5 traditional recipes** including Golden Milk and Tulsi Tea
-- **Your Dosha guide** — discover your unique body type
+- **Morning & evening routines** for a steady daily rhythm
+- **10 Ayurvedic herb profiles** (Ashwagandha, Shatavari, Brahmi, Triphala & more)
+- **5 simple recipes** including Golden Milk and Tulsi Tea
+- **An overview of Vata, Pitta, and Kapha**
 
-**[Download Your Free Guide](link-to-pdf)**
+**[Download Your Free Guide (PDF)](https://gopureprana.com/wellness-guide.pdf)**
 
-As a thank-you for joining, here's **10% off** your first Pure Prana order on Amazon. Just use code **WELCOME10** at checkout.
+Pure Prana is a brand of Himalayan Farms LLC (Spokane, WA). Our capsules are made in India in vegetable capsules, with every herb and milligram amount listed on the label, and sold exclusively on Amazon US.
 
-**[Shop Pure Prana on Amazon](https://www.amazon.com/dp/B0DZ23LJGJ?utm_source=gopureprana&utm_medium=email&utm_campaign=welcome_1)**
+**[Browse All Pure Prana Blends](https://gopureprana.com/products/?utm_source=gopureprana&utm_medium=email&utm_campaign=welcome_1)**
 
-To your wellness,
+To your daily routine,
 The Pure Prana Team
+
+*(Optional promo block — add ONLY after creating and verifying an active code in Seller Central.)*
 
 ---
 
-## Email 2: Hero Product Spotlight (Day 2)
+## Email 2: Herb Spotlight — Ashwagandha (Day 2)
 
-**Subject:** The #1 herb for stress (backed by 300+ studies)
-**Preview:** Why Ashwagandha is the most important herb in your wellness toolkit
+**Subject:** How Ayurveda uses Ashwagandha in daily routines
+**Preview:** Traditional background, label transparency, and how to compare formulas
 
 Hi {first_name|there},
 
-Did you know that **Ashwagandha** — known as the "King of Herbs" in Ayurveda — has been studied in over 300 clinical trials?
+**Ashwagandha (*Withania somnifera*)** is one of the best-known adaptogenic herbs in Ayurveda—traditionally used to help support a healthy stress response and steady daily vitality.*
 
-Here's what the research shows:
+When comparing ashwagandha supplements, we recommend looking at:
 
-- **Reduces cortisol** by up to 30% in 60 days
-- **Improves sleep quality** in 72% of participants
-- **Boosts energy** without the crash of caffeine
-- **Supports immunity** and overall vitality
+- **Exact extract ratio and milligram amount per serving** (no hidden proprietary blends)
+- **Total daily intake** if you stack more than one botanical formula
+- **Guidance from your healthcare provider**, especially if you are pregnant, nursing, have thyroid or autoimmune conditions, or take prescription medication
 
-That's why Ashwagandha is the cornerstone of our two best-selling formulas:
+Four Pure Prana blends include disclosed ashwagandha amounts:
 
-**[Power Blend — Energy & Vitality](https://www.amazon.com/dp/B0CWS4NCCF?utm_source=gopureprana&utm_medium=email&utm_campaign=welcome_2)** (4.7★, 129 reviews)
-For sustained energy, stamina, and adaptogenic stress resilience.
+- **[Power Blend](https://www.amazon.com/dp/B0CWS4NCCF?utm_source=gopureprana&utm_medium=email&utm_campaign=welcome_2)** — Shilajit 300 mg, Ashwagandha 150 mg, Gokshura 150 mg, Kaunch Beej 100 mg, Safed Musli 100 mg. Caffeine-free daily energy & stress support.*
+- **[Bacopa (Brahmi) & Ashwagandha](https://www.amazon.com/dp/B0G3P9BXHK?utm_source=gopureprana&utm_medium=email&utm_campaign=welcome_2)** — Brahmi 250 mg, Shankhpushpi 250 mg, Jatamansi 250 mg, Ashwagandha 250 mg, Black Pepper 10 mg. Stimulant-free focus & memory support.*
+- **[Hormonal Balance](https://www.amazon.com/dp/B0DZ23LJGJ?utm_source=gopureprana&utm_medium=email&utm_campaign=welcome_2)** — Shatavari 300 mg and Ashwagandha 150 mg (lot `R25640`). Women's wellness support.*
+- **[Elderberry & Giloy](https://www.amazon.com/dp/B0G3KPT191?utm_source=gopureprana&utm_medium=email&utm_campaign=welcome_2)** — 9 botanicals including Ashwagandha 150 mg for everyday immune support.*
 
-**[Bacopa & Ashwagandha — Brain Health](https://www.amazon.com/dp/B0G3P9BXHK?utm_source=gopureprana&utm_medium=email&utm_campaign=welcome_2)** (4.6★, 87 reviews)
-For memory, focus, and mental clarity.
+**[Read our Ashwagandha guide →](https://gopureprana.com/blog/ashwagandha-benefits-and-uses/?utm_source=gopureprana&utm_medium=email&utm_campaign=welcome_2)**
 
-Both are GMP-certified, third-party tested, and made in the USA.
-
-**[Read our full Ashwagandha guide on the blog →](https://gopureprana.com/blog/ashwagandha-benefits-and-uses/?utm_source=gopureprana&utm_medium=email&utm_campaign=welcome_2)**
-
-To your wellness,
+To your daily routine,
 The Pure Prana Team
+
+*These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure, or prevent any disease.*
 
 ---
 
-## Email 3: Social Proof + Full Product Line (Day 4)
+## Email 3: Our Full Lineup — Label-Checked Formulas (Day 4)
 
-**Subject:** Why 50,000+ customers trust Pure Prana
-**Preview:** Real results from real people — and our complete product line
+**Subject:** Inside every Pure Prana bottle
+**Preview:** Six vegetable-capsule blends, made in India and sold on Amazon US
 
 Hi {first_name|there},
 
-Over **50,000 customers** have chosen Pure Prana for their Ayurvedic wellness journey. Here's why:
+Every Pure Prana bottle uses vegetable capsules and lists every ingredient, extract ratio, and milligram amount per serving. Made in India, sold exclusively on Amazon US by Himalayan Farms LLC.
 
-**★★★★★** "I've tried many Ashwagandha supplements and this one is by far the best. I notice the difference within a week."
-— Verified Amazon Customer
+### Current Active Lineup
 
-**★★★★★** "The hormone balance formula has been life-changing for me. No more mood swings before my period."
-— Verified Amazon Customer
+| Product | Serving | Key Herbs (per serving) |
+|---------|---------|-------------------------|
+| [Hormonal Balance](https://www.amazon.com/dp/B0DZ23LJGJ?utm_source=gopureprana&utm_medium=email&utm_campaign=welcome_3) | 1 cap (60/bottle) | Shatavari 300 mg, Ashwagandha 150 mg (lot `R25640`) |
+| [Power Blend](https://www.amazon.com/dp/B0CWS4NCCF?utm_source=gopureprana&utm_medium=email&utm_campaign=welcome_3) | 1 cap (60/bottle) | Shilajit 300 mg, Ashwagandha 150 mg, Gokshura 150 mg, Kaunch Beej 100 mg, Safed Musli 100 mg |
+| [Bacopa (Brahmi) & Ashwagandha](https://www.amazon.com/dp/B0G3P9BXHK?utm_source=gopureprana&utm_medium=email&utm_campaign=welcome_3) | 1 cap (60/bottle) | Brahmi 250 mg, Shankhpushpi 250 mg, Jatamansi 250 mg, Ashwagandha 250 mg, Black Pepper 10 mg |
+| [Arjuna & Hawthorn](https://www.amazon.com/dp/B0G3KFMQ42?utm_source=gopureprana&utm_medium=email&utm_campaign=welcome_3) | 1 cap (60/bottle) | Arjuna 400 mg, Beet Root 150 mg, Grape Seed 150 mg, Olive Leaf 100 mg, Hawthorn 100 mg, Garlic 50 mg, Ginger 50 mg, Black Pepper 10 mg |
+| [Elderberry & Giloy](https://www.amazon.com/dp/B0G3KPT191?utm_source=gopureprana&utm_medium=email&utm_campaign=welcome_3) | 1 cap (60/bottle) | Tulsi 100 mg, Turmeric 100 mg, Neem 150 mg, Ashwagandha 150 mg, Elderberry 150 mg, Giloy 150 mg, Ginger 100 mg, Cinnamon 100 mg, Black Pepper 10 mg |
+| [Glutathione & Vegan Collagen Builder](https://www.amazon.com/dp/B0G3KDYKY4?utm_source=gopureprana&utm_medium=email&utm_campaign=welcome_3) | 2 caps (30 servings) | Vitamin C 180 mg, Biotin 2,500 mcg, L-Glutathione 500 mg, Prana Collagen Builder blend 500 mg, Gotu Kola 200 mg, Hyaluronic Acid 120 mg |
 
-**★★★★★** "Finally a supplement brand that actually uses quality ingredients. You can taste the difference."
-— Verified Amazon Customer
+**[Visit the Pure Prana Store on Amazon →](https://www.amazon.com/stores/PurePrana/page/0B8AA7F9-5A5A-4D93-9D0A-04CE90C18D0D?utm_source=gopureprana&utm_medium=email&utm_campaign=welcome_3)**
 
-### Our Complete Product Line
+*(Optional post-purchase review ask — neutral, non-gated, no incentive, sent identically to all buyers:)*
+> Already tried a Pure Prana blend? Share an honest review on Amazon — it helps other shoppers make an informed choice. Example URL format: `https://www.amazon.com/review/create-review?asin=<ASIN>`.
 
-| Product | Best For | Rating |
-|---------|----------|--------|
-| [Hormone Balance](https://www.amazon.com/dp/B0DZ23LJGJ?utm_source=gopureprana&utm_medium=email&utm_campaign=welcome_3) | Women's hormonal wellness | 4.8★ (489 reviews) |
-| [Power Blend](https://www.amazon.com/dp/B0CWS4NCCF?utm_source=gopureprana&utm_medium=email&utm_campaign=welcome_3) | Energy & vitality | 4.7★ (129 reviews) |
-| [Bacopa & Ashwagandha](https://www.amazon.com/dp/B0G3P9BXHK?utm_source=gopureprana&utm_medium=email&utm_campaign=welcome_3) | Memory & focus | 4.6★ (87 reviews) |
-| [Arjuna & Hawthorn](https://www.amazon.com/dp/B0G3KFMQ42?utm_source=gopureprana&utm_medium=email&utm_campaign=welcome_3) | Heart health | 4.7★ (64 reviews) |
-| [Elderberry & Giloy](https://www.amazon.com/dp/B0G3KPT191?utm_source=gopureprana&utm_medium=email&utm_campaign=welcome_3) | Immune defense | 4.7★ (52 reviews) |
-| [Glutathione & Collagen](https://www.amazon.com/dp/B0G3KDYKY4?utm_source=gopureprana&utm_medium=email&utm_campaign=welcome_3) | Skin, hair & nails | 4.8★ (73 reviews) |
-| [Green Tea & Garcinia](https://www.amazon.com/dp/B0G3KKQ53V?utm_source=gopureprana&utm_medium=email&utm_campaign=welcome_3) | Weight management | 4.6★ (41 reviews) |
-
-All products ship **FREE with Amazon Prime**. Plus, every purchase is backed by our **60-day money-back guarantee**.
-
-**[Shop All Products on Amazon →](https://www.amazon.com/s?k=pure+prana+ayurvedic&utm_source=gopureprana&utm_medium=email&utm_campaign=welcome_3)**
-
-To your wellness,
+To your daily routine,
 The Pure Prana Team
+
+*These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure, or prevent any disease.*
 
 ---
 
-## Setup Notes
+## Setup Notes (Vercel + Isolated Sending Domain)
 
-1. **Email Service:** Recommended: Buttondown (free up to 100 subscribers, simple API) or ConvertKit (free up to 1,000)
-2. **Netlify Forms Integration:** Connect Netlify form submissions to your email service via:
-   - Netlify email notifications (Settings → Forms → Notifications)
-   - Zapier/Make.com automation (Netlify Forms → Email Service)
-   - Netlify Functions webhook (for direct API integration)
-3. **Lead Magnet PDF:** Create the Ayurvedic Wellness Guide as a PDF and host on the site at `/wellness-guide.pdf`
-4. **UTM Tracking:** All Amazon links include UTM parameters for attribution tracking
-5. **Unsubscribe:** Handled automatically by the email service (CAN-SPAM compliant)
+1. **Capture Endpoint:** Site forms POST to Vercel serverless function `/api/subscribe` (`api/subscribe.js`), which logs submissions and writes to `GOOGLE_SHEETS_WEBHOOK_URL` (fail-loudly if missing).
+2. **Connecting an ESP:** Replace or supplement `GOOGLE_SHEETS_WEBHOOK_URL` with your chosen ESP API/webhook (e.g., Buttondown, ConvertKit/Kit, or Klaviyo) before turning on automated email sends.
+3. **Sending Domain Isolation:** Configure SPF, DKIM, and DMARC records on **`mail.gopureprana.com`** for all marketing/ESP sends so deliverability stays isolated from cold wholesale outreach on `hello@gopureprana.com`.
+4. **Lead Magnet PDF:** Hosted directly at `/wellness-guide.pdf` (`public/wellness-guide.pdf`) and linked directly from `/wellness-guide/thank-you/`.
+5. **Amazon Attribution:** Replace `utm_*` links above with verified `maas=` Amazon Attribution URLs from `src/data/attribution.ts` once confirmed live in the Attribution console.
+6. **CAN-SPAM Compliance:** Every automated email must include a one-click unsubscribe link and physical mailing address for Himalayan Farms LLC (Spokane, WA).

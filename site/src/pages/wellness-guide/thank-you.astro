@@ -6,35 +6,39 @@ const featuredProducts = products.slice(0, 3);
 ---
 
 <Base
-  title="Thank You! | Pure Prana Ayurvedic"
+  title="Thank You! | Pure Prana"
   noindex={true}
-  description="Your Ayurvedic Wellness Guide is on its way. Check your inbox!"
+  description="Your Plant-Based Wellness Guide is on its way. Check your inbox!"
 >
   <section class="thank-you-hero">
     <div class="thank-you-content">
       <div class="check-icon">&#10003;</div>
       <h1>You're In!</h1>
       <p class="thank-you-subtitle">
-        Your free Ayurvedic Wellness Guide is on its way to your inbox. Check
-        your email in the next few minutes.
+        Your free 15-page Plant-Based Wellness Guide is ready. Download it right
+        away below—no need to wait on your inbox.
+      </p>
+      <p class="download-action">
+        <a href="/wellness-guide.pdf" download="pure-prana-plant-wellness-guide.pdf" class="download-btn">
+          Download PDF Guide (15 pages)
+        </a>
       </p>
       <div class="next-steps">
-        <h3>While You Wait...</h3>
+        <h3>Getting Started</h3>
         <div class="steps-list">
           <div class="step">
             <span class="step-number">1</span>
-            <p>Check your inbox (and spam folder, just in case)</p>
+            <p>Save the PDF to your phone or computer so you can reference it anytime</p>
           </div>
           <div class="step">
             <span class="step-number">2</span>
             <p>
-              Add <strong>hello@gopureprana.com</strong> to your contacts so you
-              don't miss our weekly tips
+              Questions? Reach us at <strong>hello@gopureprana.com</strong>
             </p>
           </div>
           <div class="step">
             <span class="step-number">3</span>
-            <p>Browse our Ayurvedic supplements below</p>
+            <p>Browse our plant-based supplements below</p>
           </div>
         </div>
       </div>
@@ -51,7 +55,14 @@ const featuredProducts = products.slice(0, 3);
         {
           featuredProducts.map((product) => (
             <a href={`/products/${product.slug}/`} class="featured-card">
-              <span class="featured-icon">{product.icon}</span>
+              <img
+                src={product.image}
+                alt={product.imageAlt}
+                width="72"
+                height="72"
+                loading="lazy"
+                class="featured-bottle"
+              />
               <h3>{product.name}</h3>
               <p>{product.tagline}</p>
               <span class="featured-link">
@@ -104,7 +115,29 @@ const featuredProducts = products.slice(0, 3);
     font-size: 1.1rem;
     color: var(--color-text-light);
     line-height: 1.6;
-    margin-bottom: 2.5rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .download-action {
+    margin-bottom: 2.25rem;
+  }
+
+  .download-btn {
+    display: inline-block;
+    padding: 0.9rem 2rem;
+    background: var(--color-primary);
+    color: #fff;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .download-btn:hover {
+    background: var(--color-primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(26, 92, 76, 0.3);
   }
 
   .next-steps {
@@ -198,8 +231,11 @@ const featuredProducts = products.slice(0, 3);
     border-color: var(--color-primary);
   }
 
-  .featured-icon {
-    font-size: 2rem;
+  .featured-bottle {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
     margin-bottom: 0.75rem;
   }
 

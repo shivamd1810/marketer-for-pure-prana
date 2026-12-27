@@ -1,0 +1,827 @@
+---
+import Base from "../../layouts/Base.astro";
+import { brand, FDA_DISCLAIMER } from "../../data/brand";
+---
+
+<Base
+  title="Order Confirmed — Daily Ritual Box | Pure Prana"
+  description="Your Pure Prana Ritual Box order confirmation, protective US shipping details, and batch COA request instructions."
+  noindex={true}
+>
+  <section class="ty-hero">
+    <div class="ty-container">
+      <div class="ty-badge" id="ty-badge" aria-hidden="true">✓ Order Received</div>
+      <div class="ty-preview-banner" id="ty-preview-banner" hidden>
+        Local Preview Test Order (No Charge)
+      </div>
+      <h1>Thank You — Your Ritual Box Is Confirmed</h1>
+      <p class="ty-lead">
+        We have your order and are sending a receipt to the email you entered at checkout.
+        Every Pure Prana bottle is crafted in India and lot-tracked through US fulfillment.
+      </p>
+
+      <div class="ty-order-summary" id="ty-summary" aria-live="polite">
+        <div class="ty-summary-row">
+          <span>Selected option</span>
+          <strong id="ty-plan-label">Daily Botanical Ritual Box</strong>
+        </div>
+        <div class="ty-summary-row" id="ty-status-row" hidden>
+          <span>Payment status</span>
+          <strong id="ty-status-val">Verified</strong>
+        </div>
+        <div class="ty-summary-row" id="ty-amount-row" hidden>
+          <span>Total charged</span>
+          <strong id="ty-amount-val">$69.00</strong>
+        </div>
+        <div class="ty-summary-row" id="ty-email-row" hidden>
+          <span>Receipt email</span>
+          <strong id="ty-email-val"></strong>
+        </div>
+        <div class="ty-summary-row" id="ty-mcf-row" hidden>
+          <span>Fulfillment reference</span>
+          <code id="ty-mcf-code"></code>
+        </div>
+        <div class="ty-summary-row" id="ty-ref-row" hidden>
+          <span>Checkout reference</span>
+          <code id="ty-ref-code"></code>
+        </div>
+        <div class="ty-summary-row">
+          <span>Shipping</span>
+          <strong>Free standard US shipping · 3–5 business days</strong>
+        </div>
+        <div class="ty-summary-row">
+          <span>Packaging</span>
+          <strong>Protective unbranded outer packaging</strong>
+        </div>
+      </div>
+
+      <div class="ty-grid">
+        <article class="ty-card">
+          <h2>What Happens Next</h2>
+          <ol class="ty-steps">
+            <li>
+              <strong>Confirmation email:</strong> Your payment receipt arrives shortly
+              from Stripe / Pure Prana.
+            </li>
+            <li>
+              <strong>US fulfillment:</strong> Initial direct orders ship in{" "}
+              <strong>3–5 business days</strong> via standard US shipping in protective
+              unbranded outer packaging with no marketing inserts or prices inside.
+            </li>
+            <li>
+              <strong>Easy schedule changes:</strong> Need to pause, skip, or cancel a
+              60-day subscription before renewal? Open your{" "}
+              <a href="/manage-subscription/" id="ty-portal-inline-link">subscription portal</a>{" "}
+              or email <a href={`mailto:${brand.email}`}>{brand.email}</a>.
+            </li>
+          </ol>
+        </article>
+
+        <article class="ty-card">
+          <h2>Inside Your Daily Ritual</h2>
+          <p class="ty-card-intro" id="ty-contents-intro">
+            Always follow the printed directions on your bottles and ask your doctor
+            before use if pregnant, nursing, or taking medication.
+          </p>
+          <ul class="ty-calendar" id="ty-bottle-list">
+            <li>
+              <span class="ty-cap-pill">60 Caps</span>
+              <div>
+                <strong>Daily Botanical Ritual Box</strong>
+                <small>See your Stripe receipt for exact bottle breakdown and lot-tracking details.</small>
+              </div>
+            </li>
+          </ul>
+          <p class="ty-note" id="ty-ash-note">
+            Every bottle carries a lot number printed on its base.
+          </p>
+        </article>
+      </div>
+
+      <div class="ty-coa-box">
+        <div>
+          <strong>Need the Certificate of Analysis for your batch?</strong>
+          <p>
+            Every bottle carries a lot number printed on its base. Email{" "}
+            <a href={`mailto:${brand.email}?subject=Batch%20COA%20Request`}>{brand.email}</a>{" "}
+            with your lot number and we will send it directly.
+          </p>
+        </div>
+      </div>
+
+      <div class="ty-actions">
+        <a href="/manage-subscription/" class="ty-btn-primary" id="ty-portal-link">
+          Manage Subscription →
+        </a>
+        <a href="/labs/" class="ty-btn-secondary">Batch Purity &amp; COAs (/labs/)</a>
+        <a href="/rituals/" class="ty-btn-secondary" id="ty-back-link">Explore All Ritual Boxes</a>
+      </div>
+
+      <div class="ty-footer-meta">
+        <p>
+          Questions about your order or delivery? Reach us at{" "}
+          <a href={`mailto:${brand.email}`}>{brand.email}</a>.
+        </p>
+        <p class="ty-origin">
+          Crafted in India · Imported finished and sealed by {brand.legalName} (DBA Pure Prana), Spokane, WA.
+        </p>
+        <p class="ty-fda">*{FDA_DISCLAIMER}</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Friendly display + live/test Stripe session verification for all 12 canonical plans + 4 legacy aliases.
+  // Verified server-side Stripe webhook remains the source of truth.
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    const rawPlan = (params.get("plan") || "").trim();
+    const sessionParam = (params.get("session_id") || "").trim();
+    const previewParam = params.get("preview") === "1";
+    const isLocalPreview =
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1";
+
+    const SESSION_RE = /^cs_(test|live|dryrun|preview)_[a-zA-Z0-9_-]+$/;
+    const hasValidSessionId = SESSION_RE.test(sessionParam);
+    const isPreviewSessionId =
+      sessionParam.startsWith("cs_preview_") ||
+      sessionParam.startsWith("cs_dryrun_");
+
+    const LEGACY_MAP: Record<string, string> = {
+      trio_sub: "glow_trio_sub",
+      trio_once: "glow_trio_once",
+      duo_sub: "glow_duo_sub",
+      duo_once: "glow_duo_once",
+    };
+
+    const planKey = LEGACY_MAP[rawPlan] || rawPlan;
+
+    type BottleItem = {
+      pill: string;
+      pillClass?: string;
+      name: string;
+      detail: string;
+    };
+
+    const BOTTLES: Record<string, BottleItem> = {
+      hb: {
+        pill: "1 Cap/Day",
+        name: "Hormonal Balance (60 vegan caps)",
+        detail: "Lot R25640: Shatavari 300 mg + Ashwagandha 150 mg.",
+      },
+      vc: {
+        pill: "1–2 Caps/Day",
+        pillClass: "ty-cap-accent",
+        name: "Glutathione & Vegan Collagen Builder (60 vegan caps)",
+        detail: "30 full 2-cap servings (or 60 days at 1 cap/day). Take after a meal.",
+      },
+      br: {
+        pill: "1 Cap/Day",
+        pillClass: "ty-cap-brass",
+        name: "Bacopa (Brahmi) & Ashwagandha (60 vegan caps)",
+        detail: "Brahmi 250 mg + Shankhpushpi 250 mg + Jatamansi 250 mg + Ashwagandha 250 mg (no gotu kola).",
+      },
+      im: {
+        pill: "1 Cap/Day",
+        pillClass: "ty-cap-accent",
+        name: "Elderberry & Giloy (60 vegan caps)",
+        detail: "9 botanical extracts including Elderberry, Giloy, Tulsi, Neem, Turmeric, and Ashwagandha 150 mg.",
+      },
+      ht: {
+        pill: "1 Cap/Day",
+        pillClass: "ty-cap-brass",
+        name: "Arjuna & Hawthorn (60 vegan caps)",
+        detail: "8 botanical extracts led by Arjuna bark 400 mg, Beet Root, Grape Seed, and Olive Leaf (no CoQ10/omega-3).",
+      },
+    };
+
+    interface PlanMeta {
+      label: string;
+      bottles: Array<keyof typeof BOTTLES>;
+      ashNote: string;
+      backHref: string;
+      backLabel: string;
+    }
+
+    const PLAN_META: Record<string, PlanMeta> = {
+      glow_trio_sub: {
+        label: "Balance, Glow & Calm Trio (3 Bottles · Sub & Save) — $69 ($0.38/cap)",
+        bottles: ["hb", "vc", "br"],
+        ashNote: "Ashwagandha total: 400 mg/day (150 mg + 250 mg).",
+        backHref: "/daily-glow-ritual/",
+        backLabel: "Back to Balance & Glow Ritual",
+      },
+      glow_trio_once: {
+        label: "Balance, Glow & Calm Trio (3 Bottles · One-Time) — $79 ($0.44/cap)",
+        bottles: ["hb", "vc", "br"],
+        ashNote: "Ashwagandha total: 400 mg/day (150 mg + 250 mg).",
+        backHref: "/daily-glow-ritual/",
+        backLabel: "Back to Balance & Glow Ritual",
+      },
+      glow_duo_sub: {
+        label: "Balance, Glow & Calm Duo (2 Bottles · Sub & Save) — $49 ($0.41/cap)",
+        bottles: ["hb", "vc"],
+        ashNote: "Ashwagandha total: 150 mg/day.",
+        backHref: "/daily-glow-ritual/",
+        backLabel: "Back to Balance & Glow Ritual",
+      },
+      glow_duo_once: {
+        label: "Balance, Glow & Calm Duo (2 Bottles · One-Time) — $55 ($0.46/cap)",
+        bottles: ["hb", "vc"],
+        ashNote: "Ashwagandha total: 150 mg/day.",
+        backHref: "/daily-glow-ritual/",
+        backLabel: "Back to Balance & Glow Ritual",
+      },
+      plant_trio_sub: {
+        label: "Vegan Beauty & Defense Trio (3 Bottles · Sub & Save) — $65 ($0.36/cap)",
+        bottles: ["vc", "br", "im"],
+        ashNote: "Ashwagandha total: 400 mg/day (250 mg + 150 mg).",
+        backHref: "/plant-glow-ritual/",
+        backLabel: "Back to Vegan Beauty & Defense",
+      },
+      plant_trio_once: {
+        label: "Vegan Beauty & Defense Trio (3 Bottles · One-Time) — $75 ($0.42/cap)",
+        bottles: ["vc", "br", "im"],
+        ashNote: "Ashwagandha total: 400 mg/day (250 mg + 150 mg).",
+        backHref: "/plant-glow-ritual/",
+        backLabel: "Back to Vegan Beauty & Defense",
+      },
+      plant_duo_sub: {
+        label: "Vegan Beauty & Defense Duo (2 Bottles · Sub & Save) — $45 ($0.38/cap)",
+        bottles: ["vc", "im"],
+        ashNote: "Ashwagandha total: 150 mg/day.",
+        backHref: "/plant-glow-ritual/",
+        backLabel: "Back to Vegan Beauty & Defense",
+      },
+      plant_duo_once: {
+        label: "Vegan Beauty & Defense Duo (2 Bottles · One-Time) — $52 ($0.43/cap)",
+        bottles: ["vc", "im"],
+        ashNote: "Ashwagandha total: 150 mg/day.",
+        backHref: "/plant-glow-ritual/",
+        backLabel: "Back to Vegan Beauty & Defense",
+      },
+      longevity_trio_sub: {
+        label: "Calm Focus & Longevity Trio (3 Bottles · Sub & Save) — $62 ($0.34/cap)",
+        bottles: ["br", "ht", "im"],
+        ashNote: "Ashwagandha total: 400 mg/day (250 mg + 150 mg). All three bottles last 60 days at 1 cap/day.",
+        backHref: "/daily-longevity-ritual/",
+        backLabel: "Back to Calm Focus & Longevity",
+      },
+      longevity_trio_once: {
+        label: "Calm Focus & Longevity Trio (3 Bottles · One-Time) — $72 ($0.40/cap)",
+        bottles: ["br", "ht", "im"],
+        ashNote: "Ashwagandha total: 400 mg/day (250 mg + 150 mg). All three bottles last 60 days at 1 cap/day.",
+        backHref: "/daily-longevity-ritual/",
+        backLabel: "Back to Calm Focus & Longevity",
+      },
+      longevity_duo_sub: {
+        label: "Calm Focus & Longevity Duo (2 Bottles · Sub & Save) — $45 ($0.38/cap)",
+        bottles: ["br", "ht"],
+        ashNote: "Ashwagandha total: 250 mg/day. Both bottles last 60 days at 1 cap/day.",
+        backHref: "/daily-longevity-ritual/",
+        backLabel: "Back to Calm Focus & Longevity",
+      },
+      longevity_duo_once: {
+        label: "Calm Focus & Longevity Duo (2 Bottles · One-Time) — $52 ($0.43/cap)",
+        bottles: ["br", "ht"],
+        ashNote: "Ashwagandha total: 250 mg/day. Both bottles last 60 days at 1 cap/day.",
+        backHref: "/daily-longevity-ritual/",
+        backLabel: "Back to Calm Focus & Longevity",
+      },
+    };
+
+    function applyPlanMeta(resolvedKey: string) {
+      const meta = PLAN_META[resolvedKey];
+      if (!meta) return;
+
+      const planEl = document.getElementById("ty-plan-label");
+      if (planEl) planEl.textContent = meta.label;
+
+      const listEl = document.getElementById("ty-bottle-list");
+      if (listEl) {
+        listEl.innerHTML = "";
+        for (const key of meta.bottles) {
+          const item = BOTTLES[key];
+          const li = document.createElement("li");
+          const pill = document.createElement("span");
+          pill.className = `ty-cap-pill${item.pillClass ? ` ${item.pillClass}` : ""}`;
+          pill.textContent = item.pill;
+
+          const body = document.createElement("div");
+          const strong = document.createElement("strong");
+          strong.textContent = item.name;
+          const small = document.createElement("small");
+          small.textContent = item.detail;
+          body.appendChild(strong);
+          body.appendChild(small);
+
+          li.appendChild(pill);
+          li.appendChild(body);
+          listEl.appendChild(li);
+        }
+      }
+
+      const ashNote = document.getElementById("ty-ash-note");
+      if (ashNote) ashNote.textContent = meta.ashNote;
+
+      const backLink = document.getElementById("ty-back-link") as HTMLAnchorElement | null;
+      if (backLink) {
+        backLink.href = meta.backHref;
+        backLink.textContent = meta.backLabel;
+      }
+    }
+
+    function showPreviewBadge() {
+      const banner = document.getElementById("ty-preview-banner");
+      if (banner) banner.hidden = false;
+    }
+
+    if (planKey) {
+      applyPlanMeta(planKey);
+    }
+
+    if (isLocalPreview && (previewParam || isPreviewSessionId)) {
+      showPreviewBadge();
+      applyPreviewStatusFallback();
+    }
+
+    const refRow = document.getElementById("ty-ref-row");
+    const refCode = document.getElementById("ty-ref-code");
+    if (refRow && refCode && hasValidSessionId) {
+      refCode.textContent =
+        sessionParam.length > 22
+          ? `${sessionParam.slice(0, 14)}…${sessionParam.slice(-6)}`
+          : sessionParam;
+      refRow.hidden = false;
+    }
+
+    if (hasValidSessionId) {
+      const portalHref = `/manage-subscription/?session_id=${encodeURIComponent(
+        sessionParam
+      )}`;
+      const portalLink = document.getElementById(
+        "ty-portal-link"
+      ) as HTMLAnchorElement | null;
+      const portalInline = document.getElementById(
+        "ty-portal-inline-link"
+      ) as HTMLAnchorElement | null;
+      if (portalLink) portalLink.href = portalHref;
+      if (portalInline) portalInline.href = portalHref;
+    }
+
+    function applyPreviewStatusFallback() {
+      if (!(isLocalPreview && (previewParam || isPreviewSessionId))) return;
+      const statusRow = document.getElementById("ty-status-row");
+      const statusVal = document.getElementById("ty-status-val");
+      if (statusRow && statusVal) {
+        statusVal.textContent = "Preview Simulation (No Charge)";
+        statusRow.hidden = false;
+      }
+    }
+
+    async function verifyCheckoutSession() {
+      if (!hasValidSessionId) return;
+      try {
+        const qs = new URLSearchParams({ session_id: sessionParam });
+        if (planKey) qs.set("plan", planKey);
+        const resp = await fetch(`/api/checkout-session?${qs.toString()}`);
+        if (!resp.ok) {
+          applyPreviewStatusFallback();
+          return;
+        }
+        const data = await resp.json().catch(() => null);
+        if (!data || data.ok !== true) {
+          applyPreviewStatusFallback();
+          return;
+        }
+
+        if (data.mode === "preview") {
+          showPreviewBadge();
+        }
+
+        if (typeof data.plan === "string" && PLAN_META[data.plan]) {
+          applyPlanMeta(data.plan);
+        }
+
+        const statusRow = document.getElementById("ty-status-row");
+        const statusVal = document.getElementById("ty-status-val");
+        if (statusRow && statusVal && (data.payment_status || data.mode === "preview")) {
+          const modeLabel =
+            data.mode === "preview"
+              ? "Preview Simulation (No Charge)"
+              : data.mode === "test"
+                ? `Test Mode (${data.payment_status})`
+                : `Confirmed (${data.payment_status})`;
+          statusVal.textContent = modeLabel;
+          statusRow.hidden = false;
+        }
+
+        const amountRow = document.getElementById("ty-amount-row");
+        const amountVal = document.getElementById("ty-amount-val");
+        if (amountRow && amountVal && data.amount_formatted) {
+          amountVal.textContent = data.recurring_interval
+            ? `${data.amount_formatted} · ${data.recurring_interval}`
+            : data.amount_formatted;
+          amountRow.hidden = false;
+        }
+
+        const emailRow = document.getElementById("ty-email-row");
+        const emailVal = document.getElementById("ty-email-val");
+        if (emailRow && emailVal && data.customer_email_masked) {
+          emailVal.textContent = data.customer_email_masked;
+          emailRow.hidden = false;
+        }
+
+        const mcfRow = document.getElementById("ty-mcf-row");
+        const mcfCode = document.getElementById("ty-mcf-code");
+        if (mcfRow && mcfCode && data.mcf_order_id) {
+          mcfCode.textContent = data.mcf_order_id;
+          mcfRow.hidden = false;
+        }
+
+        // Fire deduplicated browser Purchase / GA4 purchase once per session_id.
+        // Never fires duplicate browser CAPI (sendCapi: false) because verified
+        // Stripe webhook handles server-side Purchase CAPI.
+        const resolvedPlanKey =
+          typeof data.plan === "string" && PLAN_META[data.plan] ? data.plan : planKey;
+        const guardKey = `pp_purchased_${sessionParam || resolvedPlanKey || "order"}`;
+        let alreadyFired = false;
+        try {
+          alreadyFired = window.sessionStorage.getItem(guardKey) === "1";
+        } catch {
+          alreadyFired = false;
+        }
+        if (!alreadyFired) {
+          const tracker = (
+            window as unknown as {
+              __ppTrack?: {
+                track: (name: string, opts?: Record<string, unknown>) => string;
+              };
+            }
+          ).__ppTrack;
+          const firePurchase = (t: NonNullable<typeof tracker>) => {
+            try {
+              window.sessionStorage.setItem(guardKey, "1");
+            } catch {
+              // ignore
+            }
+            const amountValue =
+              typeof data.amount_cents === "number"
+                ? Number((data.amount_cents / 100).toFixed(2))
+                : undefined;
+            t.track("Purchase", {
+              event_id: sessionParam || resolvedPlanKey,
+              transaction_id: data.mcf_order_id || sessionParam || undefined,
+              value: amountValue,
+              currency: "USD",
+              content_ids: data.sku ? [data.sku] : undefined,
+              content_type: "product",
+              content_name:
+                data.product_name ||
+                (resolvedPlanKey && PLAN_META[resolvedPlanKey]?.label) ||
+                "Pure Prana Ritual Box",
+              sendCapi: false,
+            });
+          };
+          if (tracker) {
+            firePurchase(tracker);
+          } else {
+            window.addEventListener(
+              "pp:track-ready",
+              () => {
+                const ready = (
+                  window as unknown as { __ppTrack?: typeof tracker }
+                ).__ppTrack;
+                if (ready) firePurchase(ready);
+              },
+              { once: true }
+            );
+          }
+        }
+      } catch {
+        // Keep PLAN_META fallback cleanly on static preview or network error.
+        applyPreviewStatusFallback();
+      }
+    }
+
+    if (
+      sessionParam.startsWith("cs_test_") ||
+      sessionParam.startsWith("cs_live_") ||
+      sessionParam.startsWith("cs_dryrun_") ||
+      sessionParam.startsWith("cs_preview_")
+    ) {
+      void verifyCheckoutSession();
+    }
+  })();
+</script>
+
+<style>
+  [hidden] {
+    display: none !important;
+  }
+
+  .ty-hero {
+    background: linear-gradient(165deg, var(--color-bg-warm) 0%, #ffffff 55%, #f3f7f4 100%);
+    padding: 3.5rem 1.5rem 4.5rem;
+    min-height: 70vh;
+  }
+
+  .ty-container {
+    max-width: 920px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .ty-badge {
+    display: inline-block;
+    background: var(--color-primary-light);
+    color: var(--color-primary-dark);
+    border: 1px solid rgba(13, 43, 36, 0.25);
+    padding: 0.38rem 1rem;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 1.15rem;
+  }
+
+  .ty-preview-banner {
+    display: inline-block;
+    margin: 0 auto 1.15rem;
+    margin-left: 0.5rem;
+    background: #fcf6ea;
+    color: var(--color-primary-dark);
+    border: 1px solid var(--color-accent);
+    padding: 0.38rem 1rem;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-size: 2.35rem;
+    color: var(--color-primary-dark);
+    margin-bottom: 0.85rem;
+  }
+
+  .ty-lead {
+    color: var(--color-text-light);
+    font-size: 1.04rem;
+    max-width: 650px;
+    margin: 0 auto 2rem;
+    line-height: 1.65;
+  }
+
+  .ty-order-summary {
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    text-align: left;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 2rem;
+  }
+
+  .ty-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.94rem;
+  }
+
+  .ty-summary-row:last-child {
+    border-bottom: none;
+  }
+
+  .ty-summary-row span {
+    color: var(--color-text-light);
+  }
+
+  .ty-summary-row strong {
+    color: var(--color-primary-dark);
+    text-align: right;
+  }
+
+  .ty-summary-row code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.84rem;
+    background: var(--color-bg-warm);
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    color: var(--color-primary-dark);
+  }
+
+  .ty-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    text-align: left;
+    margin-bottom: 1.75rem;
+  }
+
+  .ty-card {
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .ty-card h2 {
+    font-size: 1.35rem;
+    color: var(--color-primary-dark);
+    margin-bottom: 0.85rem;
+  }
+
+  .ty-card-intro {
+    font-size: 0.86rem;
+    color: var(--color-text-light);
+    margin-bottom: 1rem;
+  }
+
+  .ty-steps {
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    font-size: 0.92rem;
+    color: var(--color-text);
+    line-height: 1.58;
+  }
+
+  .ty-steps a,
+  .ty-footer-meta a,
+  .ty-coa-box a {
+    color: var(--color-primary-dark);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .ty-calendar {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .ty-calendar :global(li) {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .ty-calendar :global(.ty-cap-pill) {
+    flex-shrink: 0;
+    background: var(--color-primary-dark);
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: 100px;
+    white-space: nowrap;
+    margin-top: 0.15rem;
+  }
+
+  .ty-calendar :global(.ty-cap-accent) {
+    background: var(--color-primary);
+  }
+
+  .ty-calendar :global(.ty-cap-brass) {
+    background: var(--color-accent);
+    color: var(--color-primary-deeper);
+  }
+
+  .ty-calendar :global(strong) {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--color-primary-dark);
+  }
+
+  .ty-calendar :global(small) {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--color-text-light);
+    line-height: 1.45;
+    margin-top: 0.12rem;
+  }
+
+  .ty-note {
+    margin-top: 1rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.78rem;
+    color: var(--color-text-light);
+    line-height: 1.5;
+  }
+
+  .ty-coa-box {
+    background: var(--color-bg-linen);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.5rem;
+    text-align: left;
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+  }
+
+  .ty-coa-box strong {
+    display: block;
+    color: var(--color-primary-dark);
+    margin-bottom: 0.2rem;
+  }
+
+  .ty-coa-box p {
+    color: var(--color-text-light);
+  }
+
+  .ty-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.25rem;
+  }
+
+  .ty-btn-primary,
+  .ty-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem 1.55rem;
+    border-radius: 100px;
+    font-size: 0.93rem;
+    font-weight: 600;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+
+  .ty-btn-primary {
+    background: var(--color-primary-dark);
+    color: #fff;
+  }
+
+  .ty-btn-primary:hover {
+    background: var(--color-primary);
+    transform: translateY(-1px);
+  }
+
+  .ty-btn-secondary {
+    background: #fff;
+    color: var(--color-primary-dark);
+    border: 1px solid var(--color-border);
+  }
+
+  .ty-btn-secondary:hover {
+    background: var(--color-bg-warm);
+    transform: translateY(-1px);
+  }
+
+  .ty-footer-meta {
+    font-size: 0.86rem;
+    color: var(--color-text-light);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .ty-origin {
+    font-size: 0.82rem;
+    color: var(--color-text);
+  }
+
+  .ty-fda {
+    font-size: 0.74rem;
+    line-height: 1.5;
+    margin-top: 0.4rem;
+  }
+
+  @media (max-width: 768px) {
+    h1 {
+      font-size: 1.85rem;
+    }
+
+    .ty-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .ty-summary-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
+    }
+
+    .ty-summary-row strong {
+      text-align: left;
+    }
+  }
+</style>

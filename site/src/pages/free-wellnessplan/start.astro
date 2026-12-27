@@ -7,13 +7,13 @@ import { products } from "../../data/products";
 ---
 
 <Base
-  title="Your 30-Day Ritual Plan | Pure Prana Ayurvedic"
+  title="Your 30-Day Ritual Plan | Pure Prana"
   noindex={true}
   description="The universal 30-day plan for getting the most from any Pure Prana blend — dosing habits, weekly roadmap, and the mistakes that waste a bottle."
 >
   <article class="plan">
     <header class="plan-hero">
-      <span class="plan-icon">🌿</span>
+      <p class="plan-eyebrow">Pure Prana Ritual</p>
       <h1>Your 30-Day Ritual Plan</h1>
       <p class="plan-intro">
         This is yours to keep — tap <strong>Save / Print as PDF</strong> below,
@@ -70,8 +70,16 @@ import { products } from "../../data/products";
         <ul class="plan-links">
           {products.map((product) => (
             <li>
-              <a href={`/free-wellnessplan/${product.slug}/`}>
-                {product.icon} {product.name} plan →
+              <a href={`/free-wellnessplan/${product.slug}/`} class="plan-link-card">
+                <img
+                  src={product.image}
+                  alt=""
+                  width="44"
+                  height="44"
+                  loading="lazy"
+                  class="plan-link-thumb"
+                />
+                <span>{product.name} plan →</span>
               </a>
             </li>
           ))}
@@ -82,7 +90,7 @@ import { products } from "../../data/products";
     <section class="plan-extra plan-bonus">
       <p>
         Want the bigger picture?
-        <a href="/wellness-guide/">Get our free 15-page Ayurvedic Wellness Guide →</a>
+        <a href="/wellness-guide/">Get our free 15-page Plant-Based Wellness Guide →</a>
       </p>
     </section>
   </article>
@@ -99,10 +107,13 @@ import { products } from "../../data/products";
     text-align: center;
   }
 
-  .plan-icon {
-    font-size: 2.5rem;
-    display: block;
-    margin-bottom: 0.75rem;
+  .plan-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-primary);
+    margin-bottom: 0.6rem;
   }
 
   .plan-hero h1 {
@@ -220,17 +231,36 @@ import { products } from "../../data/products";
 
   .plan-links {
     list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    margin-top: 0.75rem;
-    font-size: 0.95rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.65rem;
+    margin-top: 0.9rem;
+    font-size: 0.9rem;
   }
 
-  .plan-links a {
-    color: var(--color-primary);
+  .plan-link-card {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 0.5rem 0.75rem;
+    color: var(--color-primary-dark);
     font-weight: 600;
-    text-decoration: underline;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .plan-link-card:hover {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .plan-link-thumb {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    flex-shrink: 0;
   }
 
   .plan-extra {

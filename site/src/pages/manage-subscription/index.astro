@@ -1,0 +1,675 @@
+---
+import Base from "../../layouts/Base.astro";
+import { brand, FDA_DISCLAIMER } from "../../data/brand";
+
+const portalLoginUrl = (import.meta.env.PUBLIC_STRIPE_PORTAL_LOGIN_URL || "").trim();
+const hasPortalLoginUrl = portalLoginUrl.startsWith("https://");
+---
+
+<Base
+  title="Manage Subscription — 60-Day Ritual Boxes | Pure Prana"
+  description="Manage your Pure Prana 60-day Ritual Box subscription: pause, skip, update payment method, or cancel anytime."
+  noindex={true}
+>
+  <section class="ms-hero">
+    <div class="ms-container">
+      <div class="ms-badge">Subscription Self-Serve</div>
+      <h1>Manage Your 60-Day Ritual Subscription</h1>
+      <p class="ms-lead">
+        Pause an upcoming shipment, skip a 60-day cycle, update your payment method,
+        or cancel anytime before renewal — no hoops or phone calls.
+      </p>
+
+      <div id="ms-preview-banner" class="ms-preview-banner" hidden>
+        <strong>Local Portal Preview Mode (No Live Charge)</strong>
+        <p>
+          In live or Stripe Test Mode, clicking below opens your hosted Stripe Customer
+          Portal where you can pause, skip, update your card, view invoices, or cancel.
+        </p>
+      </div>
+
+      <div class="ms-grid">
+        <!-- Path A: Verified Checkout Session Portal -->
+        <article class="ms-card ms-card-featured">
+          <div class="ms-card-head">
+            <span class="ms-pill">Path A · Instant Portal</span>
+            <h2>Open Portal From Your Order</h2>
+            <p>
+              Arrived from your confirmation page or have your Stripe checkout
+              reference (<code>cs_...</code>)? Open your portal in one click.
+            </p>
+          </div>
+
+          <form id="ms-session-form" class="ms-form" novalidate>
+            <label class="ms-field">
+              <span>Checkout Session Reference</span>
+              <input
+                type="text"
+                id="ms-session-input"
+                name="session_id"
+                placeholder="Paste order reference from your confirmation email (cs_...)"
+                autocomplete="off"
+                required
+              />
+            </label>
+
+            <label class="ms-field">
+              <span>Order Email <small>(optional verification)</small></span>
+              <input
+                type="email"
+                id="ms-email-input"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+              />
+            </label>
+
+            <button type="submit" id="ms-portal-btn" class="ms-btn-primary">
+              <span id="ms-portal-btn-text">Open Subscription Portal →</span>
+            </button>
+
+            <div id="ms-status" class="ms-status" role="status" aria-live="polite" hidden></div>
+          </form>
+
+          <div id="ms-sim-panel" class="ms-sim-panel" hidden>
+            <p class="ms-sim-title">Preview Simulation — Stripe Customer Portal Actions</p>
+            <p class="ms-sim-desc">
+              Verified local preview session. In Stripe Test/Live mode, these controls
+              appear inside Stripe's hosted billing portal:
+            </p>
+            <div class="ms-sim-actions">
+              <button type="button" class="ms-sim-btn" data-sim-action="Paused next 60-day shipment">
+                Pause Next Shipment
+              </button>
+              <button type="button" class="ms-sim-btn" data-sim-action="Skipped upcoming 60-day renewal">
+                Skip a Cycle
+              </button>
+              <button type="button" class="ms-sim-btn" data-sim-action="Opened payment method updater">
+                Update Card
+              </button>
+              <button type="button" class="ms-sim-btn" data-sim-action="Canceled subscription before next renewal">
+                Cancel Anytime
+              </button>
+            </div>
+            <p id="ms-sim-feedback" class="ms-sim-feedback" hidden></p>
+          </div>
+        </article>
+
+        <!-- Path B: Returning Subscribers (Email-Only / Stripe OTP or Support) -->
+        <article class="ms-card">
+          <div class="ms-card-head">
+            <span class="ms-pill ms-pill-sand">Path B · Returning Subscribers</span>
+            <h2>Sign In With Your Order Email</h2>
+            <p>
+              Don't have your checkout reference handy? For your security, email-only
+              access always verifies ownership via Stripe's one-time passcode or our
+              support team.
+            </p>
+          </div>
+
+          <div class="ms-returning-box">
+            {hasPortalLoginUrl ? (
+              <div class="ms-login-block">
+                <a
+                  href={portalLoginUrl}
+                  target="_blank"
+                  rel="noopener"
+                  class="ms-btn-secondary"
+                >
+                  Open Stripe Customer Portal Login →
+                </a>
+                <p class="ms-helper">
+                  Stripe will send a one-time login link directly to the email address
+                  you used at checkout.
+                </p>
+              </div>
+            ) : (
+              <div class="ms-login-block">
+                <p class="ms-helper">
+                  Email {brand.email} from your order email with Pause, Skip, or Cancel
+                  — we confirm every change promptly, or use the direct portal link in
+                  your confirmation email.
+                </p>
+              </div>
+            )}
+
+            <div class="ms-support-box">
+              <strong>Need quick help with your 60-day schedule?</strong>
+              <p>
+                Email{" "}
+                <a href={`mailto:${brand.email}?subject=Manage%2060-Day%20Subscription`}>
+                  {brand.email}
+                </a>{" "}
+                from your order email with "Pause", "Skip", or "Cancel" and we will
+                handle it promptly.
+              </p>
+              <a
+                href={`mailto:${brand.email}?subject=Manage%2060-Day%20Subscription`}
+                class="ms-btn-outline"
+              >
+                Email {brand.email} →
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="ms-actions">
+        <a href="/rituals/" class="ms-link-btn">Explore All 3 Ritual Boxes</a>
+        <a href="/labs/" class="ms-link-btn">Batch Purity &amp; COAs (/labs/)</a>
+      </div>
+
+      <div class="ms-footer-meta">
+        <p class="ms-origin">
+          Crafted in India · Imported finished and sealed by {brand.legalName} (DBA Pure Prana), Spokane, WA.
+        </p>
+        <p class="ms-fda">*{FDA_DISCLAIMER}</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    const sessionParam = (params.get("session_id") || "").trim();
+    const portalPreviewParam = params.get("portal_preview") === "1";
+    const isLocalPreview =
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1";
+
+    const form = document.getElementById("ms-session-form") as HTMLFormElement | null;
+    const sessionInput = document.getElementById("ms-session-input") as HTMLInputElement | null;
+    const emailInput = document.getElementById("ms-email-input") as HTMLInputElement | null;
+    const submitBtn = document.getElementById("ms-portal-btn") as HTMLButtonElement | null;
+    const submitBtnText = document.getElementById("ms-portal-btn-text");
+    const statusEl = document.getElementById("ms-status");
+    const previewBanner = document.getElementById("ms-preview-banner");
+    const simPanel = document.getElementById("ms-sim-panel");
+    const simFeedback = document.getElementById("ms-sim-feedback");
+
+    const SESSION_RE = /^cs_(test|live|dryrun|preview)_[a-zA-Z0-9_-]+$/;
+
+    if (sessionInput && sessionParam && SESSION_RE.test(sessionParam)) {
+      sessionInput.value = sessionParam;
+    }
+
+    function showStatus(msg: string, isError = false) {
+      if (!statusEl) return;
+      statusEl.textContent = msg;
+      statusEl.classList.toggle("is-error", isError);
+      statusEl.hidden = false;
+    }
+
+    function enablePreviewSimulation(message?: string) {
+      if (previewBanner) previewBanner.hidden = false;
+      if (simPanel) simPanel.hidden = false;
+      if (message) showStatus(message, false);
+    }
+
+    if (portalPreviewParam && isLocalPreview) {
+      enablePreviewSimulation(
+        "Local preview portal active — choose an action below to test the self-serve flow."
+      );
+    }
+
+    document.querySelectorAll<HTMLButtonElement>("[data-sim-action]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const action = btn.dataset.simAction || "Updated subscription";
+        if (simFeedback) {
+          simFeedback.textContent = `Preview simulation: ${action}. (No live Stripe subscription was modified.)`;
+          simFeedback.hidden = false;
+        }
+      });
+    });
+
+    form?.addEventListener("submit", async (evt) => {
+      evt.preventDefault();
+      const sessionId = (sessionInput?.value || "").trim();
+      const email = (emailInput?.value || "").trim();
+
+      if (!SESSION_RE.test(sessionId)) {
+        showStatus(
+          "Please enter a valid checkout session reference (cs_test_... or cs_live_...), or use Path B to sign in by email.",
+          true
+        );
+        return;
+      }
+
+      if (statusEl) statusEl.hidden = true;
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitBtnText) submitBtnText.textContent = "Verifying session…";
+
+      try {
+        const resp = await fetch("/api/create-portal-session", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            session_id: sessionId,
+            email: email || undefined,
+          }),
+        });
+        const data = await resp.json().catch(() => ({}));
+
+        if (resp.ok && data?.dry_run === true) {
+          enablePreviewSimulation(
+            data.message ||
+              "Preview mode: in live or test Stripe, this redirects directly to your Stripe Customer Portal."
+          );
+          return;
+        }
+
+        if (resp.ok && typeof data?.url === "string" && data.url.startsWith("https://")) {
+          window.location.href = data.url;
+          return;
+        }
+
+        if (
+          isLocalPreview &&
+          (resp.status === 404 ||
+            resp.status === 503 ||
+            sessionId.startsWith("cs_preview_") ||
+            sessionId.startsWith("cs_dryrun_"))
+        ) {
+          enablePreviewSimulation(
+            "Local preview mode: static preview cannot reach live Stripe, so portal controls are simulated below."
+          );
+          return;
+        }
+
+        showStatus(
+          data?.error ||
+            "We could not open your subscription portal right now. Please use Path B or email hello@gopureprana.com.",
+          true
+        );
+      } catch {
+        if (isLocalPreview) {
+          enablePreviewSimulation(
+            "Local preview mode: portal API is offline in static preview; simulated controls are ready below."
+          );
+        } else {
+          showStatus(
+            "Network error while verifying your session. Please try again or email hello@gopureprana.com.",
+            true
+          );
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitBtnText) submitBtnText.textContent = "Open Subscription Portal →";
+      }
+    });
+  })();
+</script>
+
+<style>
+  [hidden] {
+    display: none !important;
+  }
+
+  .ms-hero {
+    background: linear-gradient(165deg, var(--color-bg-warm) 0%, #ffffff 58%, #f3f7f4 100%);
+    padding: 3.5rem 1.5rem 4.5rem;
+    min-height: 70vh;
+  }
+
+  .ms-container {
+    max-width: 940px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .ms-badge {
+    display: inline-block;
+    background: var(--color-primary-light);
+    color: var(--color-primary-dark);
+    border: 1px solid rgba(13, 43, 36, 0.22);
+    padding: 0.38rem 1rem;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 1.1rem;
+  }
+
+  h1 {
+    font-size: 2.3rem;
+    color: var(--color-primary-dark);
+    margin-bottom: 0.85rem;
+  }
+
+  .ms-lead {
+    color: var(--color-text-light);
+    font-size: 1.02rem;
+    max-width: 660px;
+    margin: 0 auto 2rem;
+    line-height: 1.65;
+  }
+
+  .ms-preview-banner {
+    background: #fcf6ea;
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    margin: 0 auto 1.75rem;
+    text-align: left;
+    font-size: 0.9rem;
+    color: var(--color-primary-dark);
+  }
+
+  .ms-preview-banner strong {
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .ms-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    text-align: left;
+    margin-bottom: 2rem;
+  }
+
+  .ms-card {
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .ms-card-featured {
+    border-color: var(--color-primary-dark);
+    box-shadow: var(--shadow);
+  }
+
+  .ms-pill {
+    display: inline-block;
+    background: var(--color-primary-dark);
+    color: var(--color-gold-soft);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.24rem 0.68rem;
+    border-radius: 100px;
+    margin-bottom: 0.6rem;
+  }
+
+  .ms-pill-sand {
+    background: var(--color-bg-linen);
+    color: var(--color-primary-dark);
+  }
+
+  .ms-card h2 {
+    font-size: 1.38rem;
+    color: var(--color-primary-dark);
+    margin-bottom: 0.45rem;
+  }
+
+  .ms-card-head p {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+    line-height: 1.55;
+  }
+
+  .ms-card-head code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: var(--color-bg-warm);
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    font-size: 0.82rem;
+  }
+
+  .ms-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+  }
+
+  .ms-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+  }
+
+  .ms-field small {
+    font-weight: 400;
+    color: var(--color-text-light);
+  }
+
+  .ms-field input {
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 0.9rem;
+    font-size: 0.93rem;
+    font-family: inherit;
+    color: var(--color-text);
+    background: #fff;
+  }
+
+  .ms-field input:focus {
+    outline: none;
+    border-color: var(--color-primary-dark);
+  }
+
+  .ms-btn-primary,
+  .ms-btn-secondary,
+  .ms-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0.9rem 1.35rem;
+    border-radius: 100px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.16s ease, transform 0.16s ease;
+    text-align: center;
+  }
+
+  .ms-btn-primary {
+    background: var(--color-primary-dark);
+    color: #fff;
+    border: none;
+  }
+
+  .ms-btn-primary:hover {
+    background: var(--color-primary);
+    transform: translateY(-1px);
+  }
+
+  .ms-btn-primary:disabled {
+    opacity: 0.7;
+    cursor: wait;
+  }
+
+  .ms-btn-secondary {
+    background: var(--color-primary-dark);
+    color: #fff;
+  }
+
+  .ms-btn-secondary:hover {
+    background: var(--color-primary);
+    transform: translateY(-1px);
+  }
+
+  .ms-btn-outline {
+    background: #fff;
+    color: var(--color-primary-dark);
+    border: 1.5px solid var(--color-border);
+    margin-top: 0.75rem;
+  }
+
+  .ms-btn-outline:hover {
+    background: var(--color-bg-warm);
+  }
+
+  .ms-status {
+    padding: 0.75rem 0.95rem;
+    border-radius: 10px;
+    background: #fcf6ea;
+    border: 1px solid var(--color-accent);
+    font-size: 0.85rem;
+    color: var(--color-primary-dark);
+    line-height: 1.5;
+  }
+
+  .ms-status.is-error {
+    background: #fdf2f2;
+    border-color: #d98282;
+    color: #7c2323;
+  }
+
+  .ms-sim-panel {
+    border-top: 1px solid var(--color-border);
+    padding-top: 1rem;
+  }
+
+  .ms-sim-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-primary-dark);
+    margin-bottom: 0.3rem;
+  }
+
+  .ms-sim-desc {
+    font-size: 0.82rem;
+    color: var(--color-text-light);
+    margin-bottom: 0.75rem;
+  }
+
+  .ms-sim-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+  }
+
+  .ms-sim-btn {
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-warm);
+    color: var(--color-primary-dark);
+    border-radius: 8px;
+    padding: 0.55rem 0.7rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .ms-sim-btn:hover {
+    border-color: var(--color-primary-dark);
+    background: var(--color-primary-light);
+  }
+
+  .ms-sim-feedback {
+    margin-top: 0.75rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+  }
+
+  .ms-returning-box {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  .ms-helper {
+    font-size: 0.84rem;
+    color: var(--color-text-light);
+    line-height: 1.55;
+    margin-top: 0.6rem;
+  }
+
+  .ms-support-box {
+    background: var(--color-bg-linen);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.1rem;
+    font-size: 0.86rem;
+  }
+
+  .ms-support-box strong {
+    display: block;
+    color: var(--color-primary-dark);
+    margin-bottom: 0.25rem;
+  }
+
+  .ms-support-box a {
+    color: var(--color-primary-dark);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .ms-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+
+  .ms-link-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.78rem 1.45rem;
+    border-radius: 100px;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    color: var(--color-primary-dark);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .ms-link-btn:hover {
+    background: var(--color-bg-warm);
+  }
+
+  .ms-footer-meta {
+    font-size: 0.84rem;
+    color: var(--color-text-light);
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .ms-origin {
+    color: var(--color-text);
+  }
+
+  .ms-fda {
+    font-size: 0.74rem;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 768px) {
+    h1 {
+      font-size: 1.85rem;
+    }
+
+    .ms-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .ms-sim-actions {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

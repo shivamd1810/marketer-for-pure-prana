@@ -114,7 +114,7 @@ export const plans: Record<string, RitualPlan> = {
       "Take 1 capsule daily or as directed by a healthcare professional. Pick one meal and take it then, every day. If you take any medication, check with your healthcare provider before you start.",
     roadmap: [
       { period: "Days 1–3", guidance: "Anchor it to one meal, such as dinner, so it becomes automatic." },
-      { period: "Week 1", guidance: "Arjuna has been used in Ayurveda for centuries as a daily heart tonic: its value is in the daily ritual, not a quick jolt." },
+      { period: "Week 1", guidance: "Arjuna is a classic plant-based botanical crafted in India and traditionally used as a daily heart-support routine: its value is in the daily habit, not a quick jolt." },
       { period: "Weeks 2–3", guidance: "Pair your capsule with the daily walk below. The habits are the plan; the capsule is one part of it." },
       { period: "Week 4", guidance: "Check in: how do your walks feel compared with day 1? A 60-capsule bottle lasts 60 days at 1 a day." },
     ],
@@ -125,7 +125,7 @@ export const plans: Record<string, RitualPlan> = {
     ],
     mistakes: [
       "Taking it at random times: same meal, every day",
-      "Treating it as a substitute for movement: it's a partner, not a replacement",
+      "Using it as a substitute for movement: it's a partner, not a replacement",
       "Skipping days: daily rhythm is how traditional heart tonics are used",
       "Doubling up after a missed dose: just resume your normal 1 capsule",
       "Not telling your doctor: always loop in your provider if you take medication",
@@ -185,7 +185,7 @@ export const plans: Record<string, RitualPlan> = {
       "Stopping at day 30 without checking your photo",
     ],
     crossSellSlug: "hormone-balance",
-    crossSellReason: "Shatavari with five more Ayurvedic herbs for women's wellness.",
+    crossSellReason: "Shatavari 300 mg and ashwagandha 150 mg for women's wellness.",
   },
 };
 

@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { brand, brandFaq, SITE_URL } from "../../data/brand";
-import { products } from "../../data/products";
+import { products, formatPrice } from "../../data/products";
 import { amazonStoreLink } from "../../data/attribution";
 
 const faqSchema = {
@@ -25,58 +25,80 @@ const aboutPage = {
 
 <Base
   title="About Pure Prana and Himalayan Farms LLC | Pure Prana"
-  description="Who is behind Pure Prana: Himalayan Farms LLC of Spokane, WA. Our Ayurvedic supplements are made in India and sold only on Amazon US. Facts and contact."
+  description="Who is behind Pure Prana: Himalayan Farms LLC of Spokane, WA. Our plant-based botanical supplements are crafted in India and offered on Amazon US, plus our direct Ritual Boxes."
   jsonLd={[aboutPage, faqSchema]}
 >
   <section class="about-hero">
     <div class="about-container">
+      <p class="about-eyebrow">Crafted in India · Spokane, WA</p>
       <h1>About Pure Prana</h1>
       <p class="lead">{brand.description}</p>
+      <div class="hero-links">
+        <a href="/labs/" class="btn-primary">Batch Purity &amp; COAs →</a>
+        <a href="/daily-glow-ritual/" class="btn-outline">Explore Ritual Boxes</a>
+      </div>
     </div>
   </section>
 
   <section class="about-body">
     <div class="about-container">
-      <h2>The facts</h2>
-      <dl class="facts">
-        <dt>Brand</dt>
-        <dd>Pure Prana</dd>
-        <dt>Company</dt>
-        <dd>Himalayan Farms LLC (DBA Pure Prana), a Washington limited liability company</dd>
-        <dt>Based in</dt>
-        <dd>Spokane, Washington, USA</dd>
-        <dt>Where products are made</dt>
-        <dd>India, by contract manufacturers; imported finished and sealed</dd>
-        <dt>Where to buy</dt>
-        <dd>
-          Amazon US only, sold by Himalayan Farms LLC and shipped by Amazon
-          (<a href={amazonStoreLink(brand.amazonStoreUrl)} target="_blank" rel="noopener">Pure Prana Store on Amazon</a>)
-        </dd>
-        <dt>Capsules</dt>
-        <dd>Vegetable capsules on every product</dd>
-        <dt>Products</dt>
-        <dd>
-          <ul>
-            {products.map((p) => (
-              <li><a href={`/products/${p.slug}/`}>{p.name}</a>: {p.keyHerbs.join(", ")}</li>
-            ))}
-          </ul>
-        </dd>
-        <dt>Contact</dt>
-        <dd>
-          <a href={`mailto:${brand.email}`}>{brand.email}</a>. For an order,
-          please contact us through your Amazon order page (Contact seller),
-          so we can see the order details.
-        </dd>
-      </dl>
+      <div class="facts-grid">
+        <div class="fact-card">
+          <span class="fact-label">Legal Entity</span>
+          <strong>Himalayan Farms LLC</strong>
+          <p>DBA Pure Prana · Washington LLC based in Spokane, WA.</p>
+        </div>
+        <div class="fact-card">
+          <span class="fact-label">Country of Origin</span>
+          <strong>Crafted in India</strong>
+          <p>100% plant-only extracts (zero animal collagen, zero mineral blends) — encapsulated and sealed at origin in India and imported directly by Himalayan Farms LLC.</p>
+        </div>
+        <div class="fact-card">
+          <span class="fact-label">Where to Buy</span>
+          <strong>Amazon US + Direct Ritual Boxes</strong>
+          <p>
+            Single bottles on <a href={amazonStoreLink(brand.amazonStoreUrl)} target="_blank" rel="noopener">Amazon US</a>.
+            Essentials Duo &amp; Complete 3-Bottle Ritual Boxes direct at <a href="/rituals/">/rituals/</a>.
+          </p>
+        </div>
+        <div class="fact-card">
+          <span class="fact-label">Batch Purity &amp; COAs</span>
+          <strong>Available by Email</strong>
+          <p>
+            Every bottle is lot-tracked. Batch COAs available on request —{" "}
+            <a href={`mailto:${brand.email}?subject=Batch%20COA%20Request`}>{brand.email}</a>.{" "}
+            See <a href="/labs/">Batch Purity</a>.
+          </p>
+        </div>
+      </div>
+
+      <h2>Our six active formulas</h2>
+      <div class="lineup-grid">
+        {products.map((p) => (
+          <a href={`/products/${p.slug}/`} class="lineup-card">
+            <img src={p.image} alt={p.imageAlt} width={p.imageWidth} height={p.imageHeight} loading="lazy" class="lineup-img" />
+            <div>
+              <strong>{p.name}</strong>
+              <span>{formatPrice(p.price)} · {p.costPerCapsule}</span>
+            </div>
+          </a>
+        ))}
+      </div>
 
       <h2>How we write about herbs</h2>
-      <p>
-        We describe how each herb is traditionally used in Ayurveda and, where
-        it exists, what published research has looked at, with links to the
-        studies. We do not claim that any product treats, cures or prevents a
-        disease. Every product page lists the full formula from its label, so
-        what you read here matches what is in the bottle.
+      <p class="prose">
+        We describe how each plant botanical is traditionally used and, where
+        it exists, what published research has explored. We do not make disease
+        claims for any product. Every product page lists the formula straight
+        from its label, and when a lot label or certificate has scope limits, we
+        say so plainly.
+      </p>
+
+      <h2>Contact</h2>
+      <p class="prose">
+        Reach us anytime at <a href={`mailto:${brand.email}`}>{brand.email}</a>.
+        For an Amazon order, please message us through your Amazon order page
+        (<em>Contact seller</em>) so we can pull up the exact order details.
       </p>
 
       <h2>Questions people ask about Pure Prana</h2>
@@ -94,64 +116,189 @@ const aboutPage = {
 
 <style>
   .about-container {
-    max-width: 800px;
+    max-width: 960px;
     margin: 0 auto;
     padding: 0 1.5rem;
   }
 
   .about-hero {
-    background: var(--color-bg-warm);
-    padding: 3.5rem 0 2.5rem;
+    background: linear-gradient(155deg, #f3f7f4 0%, var(--color-bg-warm) 100%);
+    padding: 4.25rem 0 3.25rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .about-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-accent-dark);
+    margin-bottom: 0.65rem;
   }
 
   .about-hero h1 {
-    font-size: 2.4rem;
+    font-size: 2.65rem;
     color: var(--color-primary-dark);
     margin-bottom: 1rem;
   }
 
   .lead {
-    font-size: 1.15rem;
-    color: var(--color-text);
+    font-size: 1.12rem;
+    color: var(--color-text-light);
+    max-width: 720px;
+    line-height: 1.65;
+    margin-bottom: 1.75rem;
+  }
+
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 0.85rem 1.7rem;
+    background: var(--color-primary);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.92rem;
+    border-radius: 100px;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+
+  .btn-primary:hover {
+    background: var(--color-primary-dark);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    display: inline-block;
+    padding: 0.85rem 1.7rem;
+    background: #fff;
+    border: 1px solid #cfc6b6;
+    color: var(--color-primary-dark);
+    font-weight: 600;
+    font-size: 0.92rem;
+    border-radius: 100px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
   }
 
   .about-body {
-    padding: 3rem 0 4rem;
+    padding: 3.5rem 0 4.5rem;
   }
 
   .about-body h2 {
-    font-size: 1.6rem;
+    font-size: 1.75rem;
     color: var(--color-primary-dark);
-    margin: 2.5rem 0 1rem;
+    margin: 3rem 0 1rem;
   }
 
-  .about-body p {
+  .prose {
     line-height: 1.7;
+    color: var(--color-text-light);
+    max-width: 760px;
   }
 
   .about-body a {
     color: var(--color-primary);
+    font-weight: 500;
     text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
-  .facts {
+  .facts-grid {
     display: grid;
-    grid-template-columns: minmax(140px, 220px) 1fr;
-    gap: 0.75rem 1.5rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
   }
 
-  .facts dt {
-    font-weight: 600;
+  .fact-card {
+    background: var(--color-bg-warm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 1.4rem 1.5rem;
+  }
+
+  .fact-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-accent-dark);
+    margin-bottom: 0.3rem;
+  }
+
+  .fact-card strong {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 1.28rem;
     color: var(--color-primary-dark);
+    margin-bottom: 0.35rem;
   }
 
-  .facts ul {
-    padding-left: 1.1rem;
+  .fact-card p {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+    line-height: 1.55;
+  }
+
+  .lineup-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .lineup-card {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.85rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    text-decoration: none !important;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .lineup-card:hover {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .lineup-img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    flex-shrink: 0;
+  }
+
+  .lineup-card strong {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--color-primary-dark);
+    line-height: 1.25;
+  }
+
+  .lineup-card span {
+    font-size: 0.78rem;
+    color: var(--color-text-light);
+  }
+
+  .faq-list {
+    border-top: 1px solid var(--color-border);
   }
 
   .faq-item {
     border-bottom: 1px solid var(--color-border);
-    padding: 1rem 0;
+    padding: 1.05rem 0;
   }
 
   .faq-item summary {
@@ -161,11 +308,18 @@ const aboutPage = {
   }
 
   .faq-item p {
-    margin-top: 0.75rem;
+    margin-top: 0.65rem;
+    color: var(--color-text-light);
+    line-height: 1.6;
   }
 
-  @media (max-width: 600px) {
-    .facts {
+  @media (max-width: 768px) {
+    .about-hero h1 {
+      font-size: 2rem;
+    }
+
+    .facts-grid,
+    .lineup-grid {
       grid-template-columns: 1fr;
     }
   }

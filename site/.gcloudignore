@@ -1,0 +1,13 @@
+# Ignore dev/test/secret files for Antigravity Apps (Cloud Run Starter Tier --no-build)
+# Intentionally DOES NOT ignore dist/ so prebuilt static output uploads cleanly!
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+.astro/
+.vercel/
+node_modules/
+tests/
+*.log
+.DS_Store

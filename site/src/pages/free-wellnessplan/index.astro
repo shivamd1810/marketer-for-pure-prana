@@ -12,14 +12,14 @@ const productNames = Object.fromEntries(products.map((p) => [p.slug, p.name]));
 ---
 
 <Base
-  title="Your Free 30-Day Ritual Plan | Pure Prana Ayurvedic"
+  title="Your Free 30-Day Ritual Plan | Pure Prana"
   noindex={true}
   description="Get the exact 30-day plan for the Pure Prana blend you bought — dosing, timing, and the habits that make it work. Free, opens instantly."
 >
   <!-- STEP 1 — email capture (the entire 5-second decision) -->
   <section class="wp-hero step1-only">
     <div class="wp-hero-content">
-      <p class="wp-eyebrow">Thanks for choosing Pure Prana 🌿</p>
+      <p class="wp-eyebrow">Thanks for choosing Pure Prana</p>
       <h1 class="wp-h1" id="wp-headline">Your free 30-Day Plan is ready.</h1>
       <p class="wp-subhead">
         Most supplements quietly fail for one reason — people take them wrong,
@@ -45,7 +45,7 @@ const productNames = Object.fromEntries(products.map((p) => [p.slug, p.name]));
           Opens instantly on the next screen · We'll never sell your email.
         </p>
         <p class="wp-consent">
-          By subscribing, you agree to receive emails from Pure Prana Ayurvedic.
+          By subscribing, you agree to receive emails from Pure Prana.
           Unsubscribe anytime. We respect your privacy and will never share your information.
         </p>
       </form>
@@ -61,7 +61,14 @@ const productNames = Object.fromEntries(products.map((p) => [p.slug, p.name]));
       <div class="wp-picker">
         {products.map((product) => (
           <button class="wp-picker-card" data-slug={product.slug} type="button">
-            <span class="wp-picker-icon">{product.icon}</span>
+            <img
+              src={product.image}
+              alt={product.imageAlt}
+              width="88"
+              height="88"
+              loading="lazy"
+              class="wp-picker-img"
+            />
             <span class="wp-picker-name">{product.name}</span>
             <span class="wp-picker-tagline">{product.keyHerbs.slice(0, 3).join(", ")}</span>
           </button>
@@ -100,7 +107,7 @@ const productNames = Object.fromEntries(products.map((p) => [p.slug, p.name]));
 
   <!-- D — trust strip -->
   <section class="wp-trust step1-only">
-    <span>🌿 Rooted in 5,000 years of Ayurveda</span>
+    <span>🌿 Plant-based botanicals · Crafted in India</span>
     <span>📋 Dosing straight from your label</span>
     <span>🔒 Your email stays private</span>
   </section>
@@ -134,7 +141,7 @@ const productNames = Object.fromEntries(products.map((p) => [p.slug, p.name]));
         <dt>Is this really free?</dt>
         <dd>Yes — it's our thank-you for buying. No purchase of anything else required.</dd>
         <dt>Will you spam me?</dt>
-        <dd>No. You'll get your plan and occasional Ayurvedic tips. Unsubscribe in one tap.</dd>
+        <dd>No. You'll get your plan and occasional plant-based routine tips. Unsubscribe in one tap.</dd>
         <dt>I bought a different Pure Prana blend.</dt>
         <dd>No problem — after you enter your email, you'll pick your exact blend and get its matching plan.</dd>
         <dt>Do I need an app or login?</dt>
@@ -145,7 +152,8 @@ const productNames = Object.fromEntries(products.map((p) => [p.slug, p.name]));
 </Base>
 
 <style>
-  /* Kill the sticky nav on this page — nothing competes with the form. */
+  /* Kill the sticky nav and announcement bar on this page — nothing competes with the form. */
+  :global(.announcement-bar),
   :global(.site-header) {
     display: none;
   }
@@ -321,8 +329,11 @@ const productNames = Object.fromEntries(products.map((p) => [p.slug, p.name]));
     box-shadow: var(--shadow);
   }
 
-  .wp-picker-icon {
-    font-size: 1.6rem;
+  .wp-picker-img {
+    width: 82px;
+    height: 82px;
+    object-fit: contain;
+    margin-bottom: 0.35rem;
   }
 
   .wp-picker-name {

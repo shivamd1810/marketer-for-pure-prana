@@ -1,0 +1,11 @@
+max_concurrency = 2
+max_retries = 3
+timeout = 20
+
+exclude = [
+  "^https://www\\.amazon\\.com/.*",
+  "^https://amazon\\.com/.*",
+  "^mailto:.*",
+]
+
+accept = [200, 204, 301, 302, 307, 308]

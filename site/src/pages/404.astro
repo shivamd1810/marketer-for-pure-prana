@@ -5,7 +5,7 @@ import { products } from "../data/products";
 
 <Base
   title="Page Not Found | Pure Prana"
-  description="This page does not exist. Browse Pure Prana Ayurvedic supplements and guides."
+  description="This page does not exist. Browse Pure Prana plant-based botanical supplements and guides."
   noindex={true}
 >
   <section class="nf">
@@ -14,7 +14,7 @@ import { products } from "../data/products";
     <ul>
       <li><a href="/products/">All products</a></li>
       {products.map((p) => <li><a href={`/products/${p.slug}/`}>{p.name}</a></li>)}
-      <li><a href="/blog/">Guides to Ayurvedic herbs</a></li>
+      <li><a href="/blog/">Guides to plant-based botanicals</a></li>
     </ul>
   </section>
 </Base>

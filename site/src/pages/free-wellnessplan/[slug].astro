@@ -21,13 +21,20 @@ const reviewUrl = amazonReviewUrl(product.amazonAsin);
 ---
 
 <Base
-  title={`Your ${product.name} 30-Day Ritual Plan | Pure Prana Ayurvedic`}
+  title={`Your ${product.name} 30-Day Ritual Plan | Pure Prana`}
   noindex={true}
   description={`The exact 30-day plan for ${product.name}: dosing, timing, weekly roadmap, and the habits that support ${plan.outcome}.`}
 >
   <article class="plan">
     <header class="plan-hero">
-      <span class="plan-icon">{product.icon}</span>
+      <img
+        src={product.image}
+        alt={product.imageAlt}
+        width="120"
+        height="120"
+        loading="eager"
+        class="plan-bottle"
+      />
       <h1>Your {product.name} 30-Day Ritual Plan</h1>
       <p class="plan-intro">
         This is yours to keep — tap <strong>Save / Print as PDF</strong> below,
@@ -103,7 +110,14 @@ const reviewUrl = amazonReviewUrl(product.amazonAsin);
       <section class="plan-extra plan-crosssell">
         <h3>Another Pure Prana blend you might like</h3>
         <a href={amazonLink(crossSell.amazonAsin)} target="_blank" rel="noopener" class="plan-crosssell-card">
-          <span class="plan-crosssell-icon">{crossSell.icon}</span>
+          <img
+            src={crossSell.image}
+            alt={crossSell.imageAlt}
+            width="68"
+            height="68"
+            loading="lazy"
+            class="plan-crosssell-img"
+          />
           <span class="plan-crosssell-info">
             <strong>{crossSell.name}</strong>
             <span>{plan.crossSellReason}</span>
@@ -116,7 +130,7 @@ const reviewUrl = amazonReviewUrl(product.amazonAsin);
     <section class="plan-extra plan-bonus">
       <p>
         Want the bigger picture?
-        <a href="/wellness-guide/">Get our free 15-page Ayurvedic Wellness Guide →</a>
+        <a href="/wellness-guide/">Get our free 15-page Plant-Based Wellness Guide →</a>
       </p>
     </section>
   </article>
@@ -133,10 +147,16 @@ const reviewUrl = amazonReviewUrl(product.amazonAsin);
     text-align: center;
   }
 
-  .plan-icon {
-    font-size: 2.5rem;
-    display: block;
-    margin-bottom: 0.75rem;
+  .plan-bottle {
+    width: 112px;
+    height: 112px;
+    object-fit: contain;
+    margin: 0 auto 1rem;
+    background: #fff;
+    padding: 0.45rem;
+    border-radius: 16px;
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
   }
 
   .plan-hero h1 {
@@ -308,8 +328,15 @@ const reviewUrl = amazonReviewUrl(product.amazonAsin);
     transform: translateY(-2px);
   }
 
-  .plan-crosssell-icon {
-    font-size: 1.8rem;
+  .plan-crosssell-img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid var(--color-border);
+    padding: 0.25rem;
+    flex-shrink: 0;
   }
 
   .plan-crosssell-info {

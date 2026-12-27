@@ -15,7 +15,7 @@ export const brand = {
   amazonStoreUrl:
     "https://www.amazon.com/stores/PurePrana/page/0B8AA7F9-5A5A-4D93-9D0A-04CE90C18D0D",
   description:
-    "Pure Prana is an Ayurvedic herbal supplement brand of Himalayan Farms LLC, a Washington company based in Spokane. Its capsules are made in India and sold in the United States on Amazon.",
+    "Pure Prana is a plant-based botanical supplement brand of Himalayan Farms LLC, a Washington company based in Spokane. Its vegan capsules are crafted in India from concentrated plant extracts and offered in the United States on Amazon, plus three direct Ritual Boxes on gopureprana.com/rituals/.",
 };
 
 export const FDA_DISCLAIMER =
@@ -32,11 +32,11 @@ export const brandFaq = [
   },
   {
     q: "Where can I buy Pure Prana?",
-    a: "Pure Prana sells only on Amazon in the United States. Each product page on this site links to its Amazon listing, which is sold by Himalayan Farms LLC and shipped by Amazon.",
+    a: "Single bottles are sold on Amazon in the United States (sold by Himalayan Farms LLC and shipped by Amazon). Our three direct Ritual Boxes — Balance, Glow & Calm, Vegan Beauty & Daily Defense, and Calm Focus & Daily Longevity — are offered direct at gopureprana.com/rituals/.",
   },
   {
-    q: "Are Pure Prana capsules vegan?",
-    a: "Yes. Every Pure Prana product uses a vegetable capsule. Each product page lists the capsule material and any other ingredients from the label.",
+    q: "Are Pure Prana formulas 100% plant-based?",
+    a: "Yes. Every Pure Prana formula uses 100% plant-only botanical extracts in vegetable capsules — zero gelatin, zero bovine or marine collagen, and zero mineral or metal blends.",
   },
   {
     q: "How do I take Pure Prana supplements?",

@@ -1,0 +1,21 @@
+---
+import RitualBoxPage from "../../components/RitualBoxPage.astro";
+import { getRitual } from "../../data/rituals";
+import { CAMPAIGN_LANDING_VARIANTS, type CampaignVariant } from "../../data/campaigns";
+
+export function getStaticPaths() {
+  return CAMPAIGN_LANDING_VARIANTS.map((variant) => ({
+    params: { variant: variant.slug },
+    props: { variant },
+  }));
+}
+
+interface Props {
+  variant: CampaignVariant;
+}
+
+const { variant } = Astro.props;
+const ritual = getRitual(variant.ritualSlug);
+---
+
+<RitualBoxPage ritual={ritual} variant={variant} noindex={true} />

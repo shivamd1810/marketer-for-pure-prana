@@ -8,8 +8,8 @@ interface Props {
 
 const {
   variant = "inline",
-  heading = "Get Your Free Ayurvedic Wellness Guide",
-  description = "Get our free Ayurvedic Wellness Guide plus weekly tips and new product news.",
+  heading = "Get Your Free Plant-Based Wellness Guide",
+  description = "Get our free plant-based Wellness Guide plus weekly tips and new product news.",
   showLeadMagnet = true,
 } = Astro.props;
 ---
@@ -22,7 +22,7 @@ const {
     {showLeadMagnet && (
       <div class="email-signup__lead-magnet">
         <span class="lead-magnet-icon">📖</span>
-        <span class="lead-magnet-text">Free: <strong>Ayurvedic Wellness Guide</strong> — 15 pages of daily routines, herb profiles & recipes</span>
+        <span class="lead-magnet-text">Free: <strong>Plant-Based Wellness Guide</strong> — 15 pages of daily routines &amp; botanical profiles</span>
       </div>
     )}
   </div>
@@ -48,7 +48,7 @@ const {
     </div>
     <p class="email-signup__status" style="display:none;"></p>
     <p class="email-signup__consent">
-      By subscribing, you agree to receive emails from Pure Prana Ayurvedic.
+      By subscribing, you agree to receive emails from Pure Prana.
       Unsubscribe anytime. We respect your privacy and will never share your information.
     </p>
   </form>
@@ -266,20 +266,22 @@ const {
         });
 
         if (resp.ok) {
-          // GA4 tracking
+          // GA4 tracking (beacon ensures event survives the redirect)
           if (typeof window.gtag === 'function') {
             window.gtag('event', 'newsletter_signup', {
               event_category: 'engagement',
               event_label: source,
               value: 1,
+              transport_type: 'beacon',
             });
           }
 
-          statusEl.textContent = 'You\'re subscribed! 🌿 Welcome to Pure Prana.';
+          statusEl.textContent = 'You\'re subscribed! Redirecting to your guide...';
           statusEl.style.display = 'block';
           statusEl.style.color = '#1a5c4c';
           emailInput.value = '';
           button.textContent = 'Subscribed!';
+          window.location.href = '/wellness-guide/thank-you/';
         } else {
           throw new Error('Submission failed');
         }

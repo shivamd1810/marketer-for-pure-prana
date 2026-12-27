@@ -1,0 +1,53 @@
+extends: existence
+message: "Prohibited DSHEA disease claim or brand-positioning violation: '%s'."
+level: error
+ignorecase: true
+tokens:
+  - pcos
+  - pmdd
+  - endometriosis
+  - perimenopause
+  - menopause
+  - arthritis
+  - anxiety
+  - depression
+  - blood pressure
+  - hypertension
+  - cold
+  - flu
+  - covid
+  - diabetes
+  - cancer
+  - eczema
+  - psoriasis
+  - infertility
+  - pms
+  - inflammatory
+  - inflammation
+  - cure
+  - cures
+  - cured
+  - treat
+  - treats
+  - treated
+  - treating
+  - diagnose
+  - diagnoses
+  - diagnosed
+  - prevent
+  - prevents
+  - prevented
+  - fda-approved
+  - made in the usa
+  - california facility
+  - gelatin capsule
+  - gmp-certified
+  - third-party tested
+  - traditional ayurveda
+  - crafted in ayurveda
+  - birthplace of ayurveda
+  - pure prana ayurvedic
+  - medicine
+  - medicines
+  - "50,000\\+"
+  - "4\\.8/5"

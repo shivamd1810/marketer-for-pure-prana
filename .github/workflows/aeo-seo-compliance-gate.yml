@@ -1,0 +1,85 @@
+name: AEO / SEO & Brand Compliance Gate
+
+on:
+  pull_request:
+    branches:
+      - main
+      - claude/seo-aeo-2026-10
+      - "feat/**"
+  push:
+    branches:
+      - "feat/**"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  build-test-qa:
+    name: Build, Test & Deterministic QA
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build & run unit/API/QA test suite
+        run: npm test
+
+      - name: Run AEO/SEO & brand compliance QA scripts
+        run: npm run qa:all
+
+      - name: Upload built site for link check
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-dist
+          path: site/dist
+          retention-days: 1
+
+  vale-compliance-lint:
+    name: Vale DSHEA & Brand Prose Lint
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Vale on blog content
+        uses: vale-cli/vale-action@v2
+        with:
+          files: site/src/content/blog
+
+  lychee-link-check:
+    name: Lychee External & Internal Link Check
+    if: github.actor != 'github-actions[bot]'
+    needs: build-test-qa
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download built site
+        uses: actions/download-artifact@v4
+        with:
+          name: site-dist
+          path: site/dist
+
+      - name: Run Lychee link checker
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --config lychee.toml site/dist/**/*.html site/src/content/blog/**/*.md
+          fail: true
